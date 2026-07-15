@@ -1,0 +1,31 @@
+name: Deploy to Production
+
+on:
+  push:
+    branches:
+    - workflow-testing
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+    - name: Checkout
+      uses: actions/checkout@v4
+    - name: Build
+      run: |
+        npm install
+        node build
+    - id: statuses
+      name: Get local and remote status.json
+      run: |
+        echo "local=cat dist/status.json" > $FORGEJO_OUTPUT
+        echo "remote=curl https://pkcalc.anastarawneh.com/status.json" > $FORGEJO_OUTPUT
+    - id: versions
+      name: Parse versions from status.json
+      run: |
+        echo "local=${{ fromJson(steps.statuses.outputs.local).version }}" > $FORGEJO_OUTPUT
+        echo "remote=${{ fromJson(steps.statuses.outputs.remote).version }}" > $FORGEJO_OUTPUT
+    - name: Make sure versions are read correctly
+      run: |
+        echo ${{ steps.versions.outputs.local }}
+        echo ${{ steps.versions.outputs.remote }}
