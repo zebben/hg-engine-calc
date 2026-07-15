@@ -23,7 +23,7 @@ jobs:
     - id: remote_status
       name: Get remote status.json
       run: |
-        local="$(cat dist/status.json)"
+        remote="$(curl -s https://pkcalc.anastarawneh.com/status.json)"
         echo "status=$remote" > $FORGEJO_OUTPUT
     - name: Check that variables transfer correctly
       run: |
