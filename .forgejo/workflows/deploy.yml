@@ -18,8 +18,8 @@ jobs:
     - id: statuses
       name: Get local and remote status.json
       run: |
-        echo "local=cat dist/status.json" > $FORGEJO_OUTPUT
-        echo "remote=curl https://pkcalc.anastarawneh.com/status.json" > $FORGEJO_OUTPUT
+        echo -n "local=" | cat dist/status.json > $FORGEJO_OUTPUT
+        echo -n "remote=" | curl https://pkcalc.anastarawneh.com/status.json > $FORGEJO_OUTPUT
     - id: versions
       name: Parse versions from status.json
       run: |
