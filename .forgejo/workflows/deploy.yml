@@ -27,5 +27,7 @@ jobs:
         echo "remote=${{ fromJson(steps.statuses.outputs.remote).version }}" > $FORGEJO_OUTPUT
     - name: Make sure versions are read correctly
       run: |
+        echo ${{ steps.statuses.outputs.local }}
+        echo ${{ steps.statuses.outputs.remote }}
         echo ${{ steps.versions.outputs.local }}
         echo ${{ steps.versions.outputs.remote }}
