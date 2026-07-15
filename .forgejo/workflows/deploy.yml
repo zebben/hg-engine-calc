@@ -27,6 +27,8 @@ jobs:
     - id: versions
       name: Parse versions from status.json
       run: |
+        echo ${{ fromJson(steps.statuses.outputs.local).version }}
+        echo ${{ fromJson(steps.statuses.outputs.remote).version }}
         echo "local=${{ fromJson(steps.statuses.outputs.local).version }}" > $FORGEJO_OUTPUT
         echo "remote=${{ fromJson(steps.statuses.outputs.remote).version }}" > $FORGEJO_OUTPUT
     - name: Make sure versions are read correctly
