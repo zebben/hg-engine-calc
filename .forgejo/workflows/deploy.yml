@@ -23,8 +23,8 @@ jobs:
         remote="$(curl -s https://pkcalc.anastarawneh.com/status.json)"
         echo $local
         echo $remote
-        echo 'local=${local}' > $FORGEJO_OUTPUT
-        echo 'remote=${remote}' > $FORGEJO_OUTPUT
+        echo "local=local here" > $FORGEJO_OUTPUT
+        echo "remote=global here" > $FORGEJO_OUTPUT
     - name: Check that variables transfer correctly
       run: |
         echo "${{ steps.statuses.outputs.local }}"
