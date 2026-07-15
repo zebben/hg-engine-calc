@@ -29,6 +29,8 @@ jobs:
       run: |
         local=${{ fromJSON(steps.local_status.outputs.status).version }}
         remote=${{ fromJSON(steps.remote_status.outputs.status).version }}
+        echo "$local"
+        echo "$remote"
         test $local = $remote
     - name: Compare versions
       if: true
