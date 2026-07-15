@@ -24,16 +24,7 @@ jobs:
         echo $remote
         echo 'local=$local' > $FORGEJO_OUTPUT
         echo 'remote=$remote' > $FORGEJO_OUTPUT
-    - id: versions
-      name: Parse versions from status.json
+    - name: Check that variables transfer correctly
       run: |
-        echo ${{ fromJSON(steps.statuses.outputs.local).version }}
-        echo ${{ fromJSON(steps.statuses.outputs.remote).version }}
-        echo 'local=${{ fromJSON(steps.statuses.outputs.local).version }}' > $FORGEJO_OUTPUT
-        echo 'remote=${{ fromJSON(steps.statuses.outputs.remote).version }}' > $FORGEJO_OUTPUT
-    - name: Make sure versions are read correctly
-      run: |
-        echo ${{ steps.statuses.outputs.local }}
-        echo ${{ steps.statuses.outputs.remote }}
-        echo ${{ steps.versions.outputs.local }}
-        echo ${{ steps.versions.outputs.remote }}
+        echo "${{ steps.statuses.outputs.local }}"
+        echo "${{ steps.statuses.outputs.remote }}"
