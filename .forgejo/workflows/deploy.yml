@@ -29,3 +29,7 @@ jobs:
       run: |
         echo "${{ steps.local_status.outputs.status }}"
         echo "${{ steps.remote_status.outputs.status }}"
+        echo "${{ toJSON(steps.local_status.outputs.status) }}"
+        echo "${{ toJSON(steps.remote_status.outputs.status) }}"
+        echo "${{ fromJSON(steps.local_status.outputs.status) }}"
+        echo "${{ fromJSON(steps.remote_status.outputs.status) }}"
