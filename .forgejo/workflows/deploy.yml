@@ -15,17 +15,17 @@ jobs:
       run: |
         npm install
         node build
-    - id: statuses
-      name: Get local and remote status.json
-      shell: bash
+    - id: local_status
+      name: Get local status.json
       run: |
         local="$(cat dist/status.json)"
-        remote="$(curl -s https://pkcalc.anastarawneh.com/status.json)"
-        echo $local
-        echo $remote
-        echo "local=local here" > $FORGEJO_OUTPUT
-        echo "remote=global here" > $FORGEJO_OUTPUT
+        echo "status=$local" > $FORGEJO_OUTPUT
+    - id: remote_status
+      name: Get remote status.json
+      run: |
+        local="$(cat dist/status.json)"
+        echo "status=$remote" > $FORGEJO_OUTPUT
     - name: Check that variables transfer correctly
       run: |
-        echo "${{ steps.statuses.outputs.local }}"
-        echo "${{ steps.statuses.outputs.remote }}"
+        echo "${{ steps.local_status.outputs.status }}"
+        echo "${{ steps.remote_status.outputs.status }}"
