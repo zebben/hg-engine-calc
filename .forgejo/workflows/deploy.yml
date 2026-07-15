@@ -22,15 +22,15 @@ jobs:
         remote="$(curl -s https://pkcalc.anastarawneh.com/status.json)"
         echo $local
         echo $remote
-        echo "local=$local" > $FORGEJO_OUTPUT
-        echo "remote=$remote" > $FORGEJO_OUTPUT
+        echo 'local=$local' > $FORGEJO_OUTPUT
+        echo 'remote=$remote' > $FORGEJO_OUTPUT
     - id: versions
       name: Parse versions from status.json
       run: |
         echo ${{ fromJSON(steps.statuses.outputs.local).version }}
         echo ${{ fromJSON(steps.statuses.outputs.remote).version }}
-        echo "local=${{ fromJSON(steps.statuses.outputs.local).version }}" > $FORGEJO_OUTPUT
-        echo "remote=${{ fromJSON(steps.statuses.outputs.remote).version }}" > $FORGEJO_OUTPUT
+        echo 'local=${{ fromJSON(steps.statuses.outputs.local).version }}' > $FORGEJO_OUTPUT
+        echo 'remote=${{ fromJSON(steps.statuses.outputs.remote).version }}' > $FORGEJO_OUTPUT
     - name: Make sure versions are read correctly
       run: |
         echo ${{ steps.statuses.outputs.local }}
