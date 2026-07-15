@@ -22,8 +22,8 @@ jobs:
         remote="$(curl -s https://pkcalc.anastarawneh.com/status.json)"
         echo $local
         echo $remote
-        echo -n "local=$local" > $FORGEJO_OUTPUT
-        echo -n "remote=$remote" > $FORGEJO_OUTPUT
+        echo "local=$local" > $FORGEJO_OUTPUT
+        echo "remote=$remote" > $FORGEJO_OUTPUT
     - id: versions
       name: Parse versions from status.json
       run: |
