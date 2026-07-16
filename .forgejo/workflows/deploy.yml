@@ -32,9 +32,7 @@ jobs:
         echo "$local"
         echo "$remote"
         test $local = $remote
-    - name: Compare versions
-      if: true
-      run: false
     - name: Deploy build
+      if: failure()
       run: echo "this is where we would deploy"
 
