@@ -31,8 +31,7 @@ jobs:
         remote=${{ fromJSON(steps.remote_status.outputs.status).version }}
         echo "$local"
         echo "$remote"
-        test $local = $remote
+        test $local != $remote
     - name: Deploy build
-      if: failure()
       run: echo "this is where we would deploy"
 
