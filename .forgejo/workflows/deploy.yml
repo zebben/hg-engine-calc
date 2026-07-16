@@ -36,7 +36,5 @@ jobs:
       if: true
       run: false
     - name: Deploy build
-      # if: true
-      # run: echo "this is where we would deploy"
-      run: echo "this should run anyway"
+      run: echo "this is where we would deploy"
 
