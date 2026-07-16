@@ -23,7 +23,7 @@ jobs:
     - id: remote_status
       name: Get remote status.json
       run: |
-        status_code="$(curl -s -o response -w '${response_code}' https://pkcalc.anastarawneh.com/status.json)"
+        status_code="$(curl -s -o response -w '%{response_code}' https://pkcalc.anastarawneh.com/status.json)"
         test "$status_code" = "200"
         remote="$(cat ./response)"
         echo "status=$remote" > $FORGEJO_OUTPUT
