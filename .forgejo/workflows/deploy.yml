@@ -24,7 +24,6 @@ jobs:
       name: Get remote status.json
       run: |
         remote="$(curl -s https://pkcalc.anastarawneh.com/status.json)"
-        remote="some sort of error here maybe something unexpected"
         echo "status=$remote" > $FORGEJO_OUTPUT
     - name: Compare versions
       run: |
