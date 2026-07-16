@@ -23,7 +23,9 @@ jobs:
     - id: remote_status
       name: Get remote status.json
       run: |
-        remote="$(curl -s https://pkcalc.anastarawneh.com/status.json)"
+        status_code="$(curl -s -o response -w '${response_code}' https://pkcalc.anastarawneh.com/status.json)"
+        test "$status_code" = "200"
+        remote="$(cat ./response)"
         echo "status=$remote" > $FORGEJO_OUTPUT
     - name: Compare versions
       run: |
@@ -31,7 +33,7 @@ jobs:
         remote=${{ fromJSON(steps.remote_status.outputs.status).version }}
         echo "Local version: $local"
         echo "Remote version: $remote"
-        test $local != $remote
+        test "$local" != "$remote"
     - name: Deploy build
       run: echo "this is where we would deploy"
 
