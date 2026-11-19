@@ -294,12 +294,47 @@ function loadDexEntry(entryID) {
                         var minLevel = encounter.minLevel;
                         var maxLevel = encounter.maxLevel;
                         var level;
-                        if ([].includes(encounter.method)) level = "-";
+                        if ([].includes(fullMethod)) level = "-";
                         else level = fullMethod == "trade" ? encounter.trade.nickname : minLevel == maxLevel ? `Lv. ${minLevel}` : `Lv. ${minLevel}-${maxLevel}`;
+                        var learnset = getLevelLearnset(species.id, minLevel);
+                        if (minLevel !== maxLevel) learnset = learnset.concat(species.learnset.filter(x => x.method == "level" && x.level > minLevel && x.level <= maxLevel).map(x => x.move));
+                        var danger = [];
+                        for (var j in learnset) {
+                            var move = MOVES[learnset[j]];
+                            if (teleportingMoves.includes(move.id) && !danger.includes("teleport")) danger.push("teleport");
+                            if (roaringMoves.includes(move.id) && !danger.includes("roar")) danger.push("roar");
+                            if (selfKoMoves.includes(move.id) && !danger.includes("self-ko")) danger.push("self-ko");
+                            if (recoilMoves.includes(move.id) && !danger.includes("recoil")) danger.push("recoil");
+                            if (trappingMoves.includes(move.id) && !danger.includes("trap-move")) danger.push("trap-move");
+                        }
+                        for (var j in species.abilities) {
+                            var ability = ABILITIES[species.abilities[j]];
+                            if (trappingAbilities.includes(ability.id) && !danger.includes("trap-ability")) danger.push("trap-ability");
+                        }
+                        var dangerStyle = "";
+                        if (danger.length) {
+                            dangerStyle += "background: linear-gradient(to right";
+                            var sliceSize = 100 / danger.length;
+                            for (var j in danger) {
+                                var start = sliceSize * j;
+                                var end = sliceSize * (parseInt(j) + 1);
+                                if (danger[j] == "teleport") dangerStyle += `, #cc99ff ${start}%, #cc99ff ${end}%`;
+                                if (danger[j] == "roar") dangerStyle += `, #ffc000 ${start}%, #ffc000 ${end}%`;
+                                if (danger[j] == "self-ko") dangerStyle += `, #ff5353 ${start}%, #ff5353 ${end}%`;
+                                if (danger[j] == "recoil") dangerStyle += `, #66ffcc ${start}%, #66ffcc ${end}%`;
+                                if (danger[j] == "trap-move") dangerStyle += `, #fff2cc ${start}%, #fff2cc ${end}%`;
+                                if (danger[j] == "trap-ability") dangerStyle += `, #fff2cc ${start}%, #fff2cc ${end}%`;
+                            }
+                            dangerStyle += "); color: black;";
+                        }
+                        if (["gift", "egg", "trade", "casino", "contest"].includes(fullMethod)) {
+                            danger = [];
+                            dangerStyle = "";
+                        }
                         var method = ENCOUNTER_METHODS[fullMethod.split("-")[0]];
                         $(".dex-info .results").append(`
                             <li class="species-location${dupe ? " dupe" : ""}" data-target="location/${location.id}">
-                                <span class="data">${data}</span>
+                                <span class="data" style="${dangerStyle}" title="${danger.join(", ")}">${data}</span>
                                 <span class="name">${location.name}</span>
                                 <span class="level">${level}</span>
                                 <span class="method" title="${method.name}${fullMethod.split("-").length > 1 ? ` [${fullMethod.split("-").slice(1).join(", ")}]` : ""}"><img src="/img/dex/icon/other/${method.id}.png"></span>
