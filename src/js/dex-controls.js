@@ -76,75 +76,144 @@ function loadDexEntry(entryID) {
                     evos += thirdArrows + thirdHTML;
                 }
             }
-            var evoMethod = "";
+            var evoFromMethod = "";
             if (species.prevo) {
                 var evo_entries = SPECIES[species.prevo].evos.filter(x => x.species == species.id);
-                evoMethod = "";
+                evoFromMethod = "";
                 for (var i in evo_entries) {
                     var evo = evo_entries[i];
                     switch (evo.method) {
                         case "Friendship":
-                            evoMethod += `Evolves from <span data-target=\"species/${species.prevo}\">${SPECIES[species.prevo].name}</span> when leveled up with 220 Friendship`
+                            evoFromMethod += `Evolves from <span data-target=\"species/${species.prevo}\">${SPECIES[species.prevo].name}</span> when leveled up with 220 Friendship`
                             break;
                         case "Level":
-                            evoMethod += `Evolves from <span data-target=\"species/${species.prevo}\">${SPECIES[species.prevo].name}</span> at level ${evo.extra}`
+                            evoFromMethod += `Evolves from <span data-target=\"species/${species.prevo}\">${SPECIES[species.prevo].name}</span> at level ${evo.extra}`
                             break;
                         case "Item":
-                            evoMethod += `Evolves from <span data-target=\"species/${species.prevo}\">${SPECIES[species.prevo].name}</span> by using a <span data-target=\"item/${evo.extra}\">${ITEMS[evo.extra].name}</span>`
+                            evoFromMethod += `Evolves from <span data-target=\"species/${species.prevo}\">${SPECIES[species.prevo].name}</span> by using a <span data-target=\"item/${evo.extra}\">${ITEMS[evo.extra].name}</span>`
                             break;
                         case "Atk > Def":
-                            evoMethod += `Evolves from <span data-target=\"species/${species.prevo}\">${SPECIES[species.prevo].name}</span> at level ${evo.extra} if its Attack stat is higher than its Defense stat`
+                            evoFromMethod += `Evolves from <span data-target=\"species/${species.prevo}\">${SPECIES[species.prevo].name}</span> at level ${evo.extra} if its Attack stat is higher than its Defense stat`
                             break;
                         case "Atk = Def":
-                            evoMethod += `Evolves from <span data-target=\"species/${species.prevo}\">${SPECIES[species.prevo].name}</span> at level ${evo.extra} if its Attack stat is equal to its Defense stat`
+                            evoFromMethod += `Evolves from <span data-target=\"species/${species.prevo}\">${SPECIES[species.prevo].name}</span> at level ${evo.extra} if its Attack stat is equal to its Defense stat`
                             break;
                         case "Atk < Def":
-                            evoMethod += `Evolves from <span data-target=\"species/${species.prevo}\">${SPECIES[species.prevo].name}</span> at level ${evo.extra} if its Attack stat is lower than its Defense stat`
+                            evoFromMethod += `Evolves from <span data-target=\"species/${species.prevo}\">${SPECIES[species.prevo].name}</span> at level ${evo.extra} if its Attack stat is lower than its Defense stat`
                             break;
                         case "Random":
-                            evoMethod += `Can randomly evolve from <span data-target=\"species/${species.prevo}\">${SPECIES[species.prevo].name}</span> at level ${evo.extra}`
+                            evoFromMethod += `Can randomly evolve from <span data-target=\"species/${species.prevo}\">${SPECIES[species.prevo].name}</span> at level ${evo.extra}`
                             break;
                         case "Level (Party slot)":
-                            evoMethod += `Evolves from <span data-target=\"species/${species.prevo}\">${SPECIES[species.prevo].name}</span> at level ${evo.extra} if the player has a free party slot and at least one <span data-target=\"item/pokeball\">Poké Ball</span> in the bag`
+                            evoFromMethod += `Evolves from <span data-target=\"species/${species.prevo}\">${SPECIES[species.prevo].name}</span> at level ${evo.extra} if the player has a free party slot and at least one <span data-target=\"item/pokeball\">Poké Ball</span> in the bag`
                             break;
                         case "Beauty":
-                            evoMethod += `Evolves from <span data-target=\"species/${species.prevo}\">${SPECIES[species.prevo].name}</span> when leveled up with ${evo.extra} Beauty`
+                            evoFromMethod += `Evolves from <span data-target=\"species/${species.prevo}\">${SPECIES[species.prevo].name}</span> when leveled up with ${evo.extra} Beauty`
                             break;
                         case "Item (Female)":
-                            evoMethod += `Evolves from female <span data-target=\"species/${species.prevo}\">${SPECIES[species.prevo].name}</span> by using a <span data-target=\"item/${evo.extra}\">${ITEMS[evo.extra].name}</span>`
+                            evoFromMethod += `Evolves from female <span data-target=\"species/${species.prevo}\">${SPECIES[species.prevo].name}</span> by using a <span data-target=\"item/${evo.extra}\">${ITEMS[evo.extra].name}</span>`
                             break;
                         case "Item (Day)":
-                            evoMethod += `Evolves from <span data-target=\"species/${species.prevo}\">${SPECIES[species.prevo].name}</span> by using a <span data-target=\"item/${evo.extra}\">${ITEMS[evo.extra].name}</span> at day`
+                            evoFromMethod += `Evolves from <span data-target=\"species/${species.prevo}\">${SPECIES[species.prevo].name}</span> by using a <span data-target=\"item/${evo.extra}\">${ITEMS[evo.extra].name}</span> at day`
                             break;
                         case "Item (Night)":
-                            evoMethod += `Evolves from <span data-target=\"species/${species.prevo}\">${SPECIES[species.prevo].name}</span> by using a <span data-target=\"item/${evo.extra}\">${ITEMS[evo.extra].name}</span> at night`
+                            evoFromMethod += `Evolves from <span data-target=\"species/${species.prevo}\">${SPECIES[species.prevo].name}</span> by using a <span data-target=\"item/${evo.extra}\">${ITEMS[evo.extra].name}</span> at night`
                             break;
                         case "Move learned":
-                            evoMethod += `Evolves from <span data-target=\"species/${species.prevo}\">${SPECIES[species.prevo].name}</span> when leveled up after learning <span data-target=\"move/${evo.extra}\">${MOVES[evo.extra].name}</span>`
+                            evoFromMethod += `Evolves from <span data-target=\"species/${species.prevo}\">${SPECIES[species.prevo].name}</span> when leveled up after learning <span data-target=\"move/${evo.extra}\">${MOVES[evo.extra].name}</span>`
                             break;
                         case "Party Pokemon":
-                            evoMethod += `Evolves from <span data-target=\"species/${species.prevo}\">${SPECIES[species.prevo].name}</span> when leveled up with a <span data-target=\"species/${evo.extra}\">${SPECIES[evo.extra].name}</span> in the party`
+                            evoFromMethod += `Evolves from <span data-target=\"species/${species.prevo}\">${SPECIES[species.prevo].name}</span> when leveled up with a <span data-target=\"species/${evo.extra}\">${SPECIES[evo.extra].name}</span> in the party`
                             break;
                         case "Level (Male)":
-                            evoMethod += `Evolves from male <span data-target=\"species/${species.prevo}\">${SPECIES[species.prevo].name}</span> at level ${evo.extra}`
+                            evoFromMethod += `Evolves from male <span data-target=\"species/${species.prevo}\">${SPECIES[species.prevo].name}</span> at level ${evo.extra}`
                             break;
                         case "Level (Female)":
-                            evoMethod += `Evolves from female <span data-target=\"species/${species.prevo}\">${SPECIES[species.prevo].name}</span> at level ${evo.extra}`
+                            evoFromMethod += `Evolves from female <span data-target=\"species/${species.prevo}\">${SPECIES[species.prevo].name}</span> at level ${evo.extra}`
                             break;
                         case "Magnetic Field":
-                            evoMethod += `Evolves from <span data-target=\"species/${species.prevo}\">${SPECIES[species.prevo].name}</span> when leveled up inside a Magnetic Field (at <span data-target=\"location/mtcoronet\">Mt. Coronet</span>)`
+                            evoFromMethod += `Evolves from <span data-target=\"species/${species.prevo}\">${SPECIES[species.prevo].name}</span> when leveled up inside a Magnetic Field (at <span data-target=\"location/mtcoronet\">Mt. Coronet</span>)`
                             break;
                         case "Moss Rock":
-                            evoMethod += `Evolves from <span data-target=\"species/${species.prevo}\">${SPECIES[species.prevo].name}</span> when leveled up near a Moss Rock (in <span data-target=\"location/eternaforest\">Eterna Forest</span>)`
+                            evoFromMethod += `Evolves from <span data-target=\"species/${species.prevo}\">${SPECIES[species.prevo].name}</span> when leveled up near a Moss Rock (in <span data-target=\"location/eternaforest\">Eterna Forest</span>)`
                             break;
                         case "Ice Rock":
-                            evoMethod += `Evolves from <span data-target=\"species/${species.prevo}\">${SPECIES[species.prevo].name}</span> when leveled up near a Ice Rock (on <span data-target=\"location/route217\">Route 217</span>)`
+                            evoFromMethod += `Evolves from <span data-target=\"species/${species.prevo}\">${SPECIES[species.prevo].name}</span> when leveled up near a Ice Rock (on <span data-target=\"location/route217\">Route 217</span>)`
                             break;
                         default:
-                            evoMethod += evo.method;
+                            evoFromMethod += evo.method;
                             break;
                     }
-                    evoMethod += "<br />";
+                    evoFromMethod += "<br />";
+                }
+            }
+            var evoToMethod = "";
+            if (species.evos.length) {
+                for (var i in species.evos) {
+                    var evo = species.evos[i];
+                    switch (evo.method) {
+                        case "Friendship":
+                            evoToMethod += `Evolves to <span data-target=\"species/${evo.species}\">${SPECIES[evo.species].name}</span> when leveled up with 220 Friendship`
+                            break;
+                        case "Level":
+                            evoToMethod += `Evolves to <span data-target=\"species/${evo.species}\">${SPECIES[evo.species].name}</span> at level ${evo.extra}`
+                            break;
+                        case "Item":
+                            evoToMethod += `Evolves to <span data-target=\"species/${evo.species}\">${SPECIES[evo.species].name}</span> by using a <span data-target=\"item/${evo.extra}\">${ITEMS[evo.extra].name}</span>`
+                            break;
+                        case "Atk > Def":
+                            evoToMethod += `Evolves to <span data-target=\"species/${evo.species}\">${SPECIES[evo.species].name}</span> at level ${evo.extra} if its Attack stat is higher than its Defense stat`
+                            break;
+                        case "Atk = Def":
+                            evoToMethod += `Evolves to <span data-target=\"species/${evo.species}\">${SPECIES[evo.species].name}</span> at level ${evo.extra} if its Attack stat is equal to its Defense stat`
+                            break;
+                        case "Atk < Def":
+                            evoToMethod += `Evolves to <span data-target=\"species/${evo.species}\">${SPECIES[evo.species].name}</span> at level ${evo.extra} if its Attack stat is lower than its Defense stat`
+                            break;
+                        case "Random":
+                            evoToMethod += `Can randomly evolve to <span data-target=\"species/${evo.species}\">${SPECIES[evo.species].name}</span> at level ${evo.extra}`
+                            break;
+                        case "Level (Party slot)":
+                            evoToMethod += `Evolves to <span data-target=\"species/${evo.species}\">${SPECIES[evo.species].name}</span> at level ${evo.extra} if the player has a free party slot and at least one <span data-target=\"item/pokeball\">Poké Ball</span> in the bag`
+                            break;
+                        case "Beauty":
+                            evoToMethod += `Evolves to <span data-target=\"species/${evo.species}\">${SPECIES[evo.species].name}</span> when leveled up with ${evo.extra} Beauty`
+                            break;
+                        case "Item (Female)":
+                            evoToMethod += `Evolves to female <span data-target=\"species/${evo.species}\">${SPECIES[evo.species].name}</span> by using a <span data-target=\"item/${evo.extra}\">${ITEMS[evo.extra].name}</span>`
+                            break;
+                        case "Item (Day)":
+                            evoToMethod += `Evolves to <span data-target=\"species/${evo.species}\">${SPECIES[evo.species].name}</span> by using a <span data-target=\"item/${evo.extra}\">${ITEMS[evo.extra].name}</span> at day`
+                            break;
+                        case "Item (Night)":
+                            evoToMethod += `Evolves to <span data-target=\"species/${evo.species}\">${SPECIES[evo.species].name}</span> by using a <span data-target=\"item/${evo.extra}\">${ITEMS[evo.extra].name}</span> at night`
+                            break;
+                        case "Move learned":
+                            evoToMethod += `Evolves to <span data-target=\"species/${evo.species}\">${SPECIES[evo.species].name}</span> when leveled up after learning <span data-target=\"move/${evo.extra}\">${MOVES[evo.extra].name}</span>`
+                            break;
+                        case "Party Pokemon":
+                            evoToMethod += `Evolves to <span data-target=\"species/${evo.species}\">${SPECIES[evo.species].name}</span> when leveled up with a <span data-target=\"species/${evo.extra}\">${SPECIES[evo.extra].name}</span> in the party`
+                            break;
+                        case "Level (Male)":
+                            evoToMethod += `Evolves to <span data-target=\"species/${evo.species}\">${SPECIES[evo.species].name}</span> at level ${evo.extra} (Male)`
+                            break;
+                        case "Level (Female)":
+                            evoToMethod += `Evolves to <span data-target=\"species/${evo.species}\">${SPECIES[evo.species].name}</span> at level ${evo.extra} (Female)`
+                            break;
+                        case "Magnetic Field":
+                            evoToMethod += `Evolves to <span data-target=\"species/${evo.species}\">${SPECIES[evo.species].name}</span> when leveled up inside a Magnetic Field (at <span data-target=\"location/mtcoronet\">Mt. Coronet</span>)`
+                            break;
+                        case "Moss Rock":
+                            evoToMethod += `Evolves to <span data-target=\"species/${evo.species}\">${SPECIES[evo.species].name}</span> when leveled up near a Moss Rock (in <span data-target=\"location/eternaforest\">Eterna Forest</span>)`
+                            break;
+                        case "Ice Rock":
+                            evoToMethod += `Evolves to <span data-target=\"species/${evo.species}\">${SPECIES[evo.species].name}</span> when leveled up near a Ice Rock (on <span data-target=\"location/route217\">Route 217</span>)`
+                            break;
+                        default:
+                            evoToMethod += evo.method;
+                            break;
+                    }
+                    evoToMethod += "<br />";
                 }
             }
             var statTable = `<table class="stat-table">`;
@@ -178,7 +247,7 @@ function loadDexEntry(entryID) {
                 <span class="catchRate">Catch Rate: ${species.catchRate}<!--<br /><span class="catchRate-hint">(${Math.round(species.catchRate / 3 * 10) / 10}% with a <span data-target="item/pokeball">Poké Ball</span> at full HP)</span>--></span>
                 <span class="weight">Weight: ${species.weight.toFixed(1)} lbs</span>
                 ${Object.keys(species.heldItems).length ? `<span class="heldItems">Held Items: ${heldItems.map(x => `<span class="heldItem"><span class="itemName" data-target="item/${x.item.id}"><img src="/img/dex/icon/items/${x.item.id}.png">${x.item.name}</span><span class="itemChance"> (${x.chance}%)</span></span>`).join("")}</span>` : ``}
-                <span class="evos"><table class="evos-table"><tbody><tr>${evos}</tr></tbody></table><span class="evo-method">${evoMethod}</span></span>
+                <span class="evos"><table class="evos-table"><tbody><tr>${evos}</tr></tbody></table><span class="evo-method">${evoFromMethod}</span><span class="evo-method">${evoToMethod}</span></span>
                 <span class="stats">
                     Base stats: ${statTable}
                     ${stat_changes.length ? `<span class="stat-changes">Changes: ${stat_changes.join(", ")}</span>` : ""}
