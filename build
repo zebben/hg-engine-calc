@@ -7,9 +7,9 @@ const crypto = require('crypto');
 
 const rootDir = '.';
 
-const VERSION = "1.7.65";
+const VERSION = "1.7.66";
 const CHANGELOG = `
-- The dex now marks encounters with possible hazard moves when viewing Pokémon locations.
+- Added future evolutions to the dex (previously it only showed previous evos)
 
 If you're new here, make sure to check out the Settings tab and set your selected trainer gender and starter Pokémon, in order for the calculator to navigate to the correct rival sets. Good luck, have fun!`
 .trim().replaceAll("\n", "\\n").replaceAll('"', "'");
