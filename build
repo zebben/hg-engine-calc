@@ -7,9 +7,10 @@ const crypto = require('crypto');
 
 const rootDir = '.';
 
-const VERSION = "1.7.66";
+const VERSION = "1.7.67";
 const CHANGELOG = `
-- Added future evolutions to the dex (previously it only showed previous evos)
+- Added a list of moves Copycat cannot copy to its Dex description.
+- Added ViceGrip to the list of trapping moves for marking dangerous encounters.
 
 If you're new here, make sure to check out the Settings tab and set your selected trainer gender and starter Pokémon, in order for the calculator to navigate to the correct rival sets. Good luck, have fun!`
 .trim().replaceAll("\n", "\\n").replaceAll('"', "'");
