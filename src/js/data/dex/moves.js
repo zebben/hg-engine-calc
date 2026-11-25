@@ -8417,7 +8417,7 @@ const MOVES = {
         secondaryChance: 0,
         priority: 1,
         target: "scripted",
-        effect: "Causes the user to use the last used move in the battle.",
+        effect: "Causes the user to use the last used move in the battle. (Fails if the last used move is <span data-target=\"move/drillrun\">Drill Run</span>, <span data-target=\"move/hiddenpowergrass\">HP Grass</span>, <span data-target=\"move/hiddenpowerpsychic\">HP Psychic</span>, or <span data-target=\"move/hiddenpowerflying\">HP Flying</span>)",
         hits: 1,
         flags: [],
         machine: 0,
