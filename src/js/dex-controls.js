@@ -7,7 +7,7 @@ const teleportingMoves = ["teleport"];
 const roaringMoves = ["whirlwind", "roar"];
 const selfKoMoves = ["selfdestruct", "explosion", "memento"];
 const recoilMoves = ["doubleedge", "hyperbeam", "takedown", "thrash", "skyattack", "outrage", "overheat", "volttackle", "blastburn", "eruption", "hydrocannon", "superpower", "waterspout", "bravebird", "flareblitz", "headsmash", "woodhammer", "dracometeor", "roaroftime", "closecombat", "gigaimpact", "wildcharge", "solidplant"];
-const trappingMoves = ["wrap", "submission", "firespin", "meanlook", "twister", "whirlpool", "swallow", "sandtomb", "block"];
+const trappingMoves = ["wrap", "submission", "firespin", "meanlook", "twister", "whirlpool", "swallow", "sandtomb", "block", "vicegrip"];
 
 function getLevelLearnset(species, level) {
     var levelLearnset = [];
