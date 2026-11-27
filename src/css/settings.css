@@ -12,6 +12,11 @@
         margin: 0px;
         font-weight: bold;
     }
+    .label-small {
+        margin: 0px;
+        font-weight: bold;
+        font-size: 7pt;
+    }
 
     #dupes {
         min-width: 324px;
