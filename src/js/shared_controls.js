@@ -267,6 +267,8 @@ $(".ability").bind("keyup change", function () {
 			moveHits = 5;
 		} else if ($(this).closest(".poke-info").find(".item").val() === 'Loaded Dice') {
 			moveHits = 4;
+		} else if (Number.isInteger(move.multihit)) {
+			moveHits = move.multihit;
 		}
 		$(this).closest(".poke-info").find(moveSelector).find(".move-hits").val(moveHits);
 	}
@@ -464,16 +466,16 @@ $(".move-selector").change(function () {
 	var stat = move.category === 'Special' ? 'spa' : 'atk';
 	var dropsStats =
 		move.self && move.self.boosts && move.self.boosts[stat] && move.self.boosts[stat] < 0;
-	if (Array.isArray(move.multihit) || (!isNaN(move.multihit) && move.multiaccuracy)) {
+	if (Array.isArray(move.multihit) || !isNaN(move.multihit)) {
 		moveGroupObj.children(".stat-drops").hide();
 		moveGroupObj.children(".move-hits").empty();
 		if (!isNaN(move.multihit)) {
 			for (var i = 1; i <= move.multihit; i++) {
-				moveGroupObj.children(".move-hits").append("<option value=" + i + ">" + i + " hits</option>");
+				moveGroupObj.children(".move-hits").append("<option value=" + i + ">" + i + ` hit${i > 1 ? "s" : ""}</option>`);
 			}
 		} else {
 			for (var i = 1; i <= move.multihit[1]; i++) {
-				moveGroupObj.children(".move-hits").append("<option value=" + i + ">" + i + " hits</option>");
+				moveGroupObj.children(".move-hits").append("<option value=" + i + ">" + i + ` hit${i > 1 ? "s" : ""}</option>`);
 			}
 		}
 		moveGroupObj.children(".move-hits").show();
@@ -486,6 +488,8 @@ $(".move-selector").change(function () {
 			moveHits = 5;
 		} else if (pokemon.find(".item").val() === 'Loaded Dice') {
 			moveHits = 4;
+		} else if (Number.isInteger(move.multihit)) {
+			moveHits = move.multihit;
 		}
 
 		moveGroupObj.children(".move-hits").val(moveHits);
@@ -582,6 +586,8 @@ $(".item").change(function () {
 			moveHits = 5;
 		} else if ($(this).closest(".poke-info").find(".item").val() === 'Loaded Dice') {
 			moveHits = 4;
+		} else if (Number.isInteger(move.multihit)) {
+			moveHits = move.multihit;
 		}
 		$(this).closest(".poke-info").find(moveSelector).find(".move-hits").val(moveHits);
 	}

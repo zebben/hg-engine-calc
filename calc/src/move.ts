@@ -95,7 +95,7 @@ export class Move implements State.Move {
       });
     } else {
       if (data.multihit) {
-        if (data.multiaccuracy && typeof data.multihit === 'number') {
+        if (typeof data.multihit === 'number') {
           this.hits = options.hits || data.multihit;
         } else {
           if (typeof data.multihit === 'number') {
