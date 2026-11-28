@@ -7,8 +7,10 @@ const crypto = require('crypto');
 
 const rootDir = '.';
 
-const VERSION = "1.7.68";
+const VERSION = "1.7.69";
 const CHANGELOG = `
+- ! Removed the spoiler wall from the Distortion World Pokédex pages. !
+- Fixed the encounter levels of the Regi trio.
 - Added the "move hits" dropdown to multi-hit moves that have a constant number of hits. ("Double Kick", "Twineedle", etc.)
 
 If you're new here, make sure to check out the Settings tab and set your selected trainer gender and starter Pokémon, in order for the calculator to navigate to the correct rival sets. Good luck, have fun!`
