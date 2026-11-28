@@ -7279,7 +7279,7 @@ const LOCATIONS = {
         sublocations: [],
         desc: "The static <span data-target=\"species/regirock\">Regirock</span> is only available after Cyrus #4 is defeated.",
         encounters: [
-            {'species': 'regirock', 'chance': 0, 'minLevel': 30, 'maxLevel': 30, 'method': 'static'}
+            {'species': 'regirock', 'chance': 0, 'minLevel': 75, 'maxLevel': 75, 'method': 'static'}
         ],
         metLocationId: 125,
         search: true,
@@ -7291,7 +7291,7 @@ const LOCATIONS = {
         sublocations: [],
         desc: "The static <span data-target=\"species/regice\">Regice</span> is only available after Cyrus #4 is defeated.",
         encounters: [
-            {'species': 'regice', 'chance': 0, 'minLevel': 30, 'maxLevel': 30, 'method': 'static'}
+            {'species': 'regice', 'chance': 0, 'minLevel': 75, 'maxLevel': 75, 'method': 'static'}
         ],
         metLocationId: 124,
         search: true,
@@ -7303,7 +7303,7 @@ const LOCATIONS = {
         sublocations: [],
         desc: "The static <span data-target=\"species/registeel\">Registeel</span> is only available after Cyrus #4 is defeated.",
         encounters: [
-            {'species': 'registeel', 'chance': 0, 'minLevel': 30, 'maxLevel': 30, 'method': 'static'}
+            {'species': 'registeel', 'chance': 0, 'minLevel': 75, 'maxLevel': 75, 'method': 'static'}
         ],
         metLocationId: 123,
         search: true,
