@@ -2057,13 +2057,13 @@ $(document).ready(function () {
 	$(".teambox-searchbar").on("input", function() {
 		var term = $(this).val().toLowerCase();
 		if (term) {
-			$("#box1 .pokemon-icon, #box2 .pokemon-icon").each(function() {
+			$("#box1 .pokemon-icon:not(.dead-icon), #box2 .pokemon-icon:not(.dead-icon)").each(function() {
 				if ($(this).attr("data-set").toLowerCase().includes(term)) $(this).show();
 				else $(this).hide();
 			});
 			searchActive = true;
 		} else {
-			$("#box1 .pokemon-icon, #box2 .pokemon-icon").show();
+			$("#box1 .pokemon-icon:not(.dead-icon), #box2 .pokemon-icon:not(.dead-icon)").show();
 			searchActive = false;
 		}
 	}).val("");

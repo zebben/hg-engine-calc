@@ -573,6 +573,9 @@ table.field {
     cursor: pointer;
     outline-color: aquamarine;
 }
+.pokemon-icon.dead-icon {
+    display: none;
+}
 
 .speed-faster {
     border-color: aqua;

@@ -517,8 +517,8 @@ function addToBox(poke) {
 			drop: iconDrop
 		});
 	}
-	if (setdex[poke.name][poke.nameProp].data.dead) $(`[data-set="${set}"]`).hide();
-	else $(`[data-set="${set}"]`).show();
+	if (setdex[poke.name][poke.nameProp].data.dead) $(`[data-set="${set}"]`).addClass("dead-icon");
+	else $(`[data-set="${set}"]`).removeClass("dead-icon");
 	$("#clearAllBoxes, #exportBox").prop("disabled", false);
 }
 
