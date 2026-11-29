@@ -1584,7 +1584,6 @@ function iconDrop(e) {
 	var target = $(e.target);
 	var container = $(e.target).closest(".mon-container");
 	container.removeClass("over");
-	if (searchActive) return;
 	if (target.is("img")) {
 		if (target.siblings().is(dragging)) {
 			var draggingPrev = dragging.prev();
@@ -1615,7 +1614,7 @@ function setDrop(e) {
 	dragging = undefined;
 }
 function over(e) {
-	if ($(e.target).closest(iconDropzones).length && (!dragging.parent().is(iconDropzones) || searchActive)) return;
+	if ($(e.target).closest(iconDropzones).length && !dragging.parent().is(iconDropzones)) return;
 	e.preventDefault();
 	$(this).addClass("over");
 }
