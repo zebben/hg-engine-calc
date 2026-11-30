@@ -1605,7 +1605,6 @@ function setDrop(e) {
 	e.preventDefault();
 	var target = $(e.target);
 	if (target.hasClass("import-team-text")) {
-		console.log(dragging.attr("data-set"))
 		$(".import-team-text").val(ExportPokemon(dragging.attr("data-set")));
 	} else {
 		var side = target.closest(".poke-info").attr("id");
@@ -2054,17 +2053,22 @@ $(document).ready(function () {
 		dragleave: leave,
 		drop: setDrop
 	});
-	$(".teambox-searchbar").on("input", function() {
-		var term = $(this).val().toLowerCase();
-		if (term) {
-			$("#box1 .pokemon-icon:not(.dead-icon), #box2 .pokemon-icon:not(.dead-icon)").each(function() {
-				if ($(this).attr("data-set").toLowerCase().includes(term)) $(this).show();
-				else $(this).hide();
-			});
-			searchActive = true;
-		} else {
-			$("#box1 .pokemon-icon:not(.dead-icon), #box2 .pokemon-icon:not(.dead-icon)").show();
-			searchActive = false;
+	$(".teambox-searchbar").on({
+		input: function() {
+			var term = $(this).val().toLowerCase();
+			if (term) {
+				$("#box1 .pokemon-icon:not(.dead-icon), #box2 .pokemon-icon:not(.dead-icon)").each(function() {
+					if ($(this).attr("data-set").toLowerCase().includes(term)) $(this).show();
+					else $(this).hide();
+				});
+				searchActive = true;
+			} else {
+				$("#box1 .pokemon-icon:not(.dead-icon), #box2 .pokemon-icon:not(.dead-icon)").show();
+				searchActive = false;
+			}
+		},
+		drop: function(e) {
+			e.preventDefault();
 		}
 	}).val("");
 
