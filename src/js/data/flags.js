@@ -413,6 +413,9 @@ const FLAGS_PK = {
         "Pokémon Trainer Barry #2 [Chimchar]",
         "Pokémon Trainer Barry #2 [Piplup]",
         "Pokémon Trainer Barry #2 [Turtwig]",
+        // Route 205
+        "Tower Tycoon Palmer #1",
+        "Tower Tycoon Palmer #2",
         // Jubilife City
         "Pokémon Trainer Dawn @ Jubilife City [Prinplup]",
         "Pokémon Trainer Dawn @ Jubilife City [Grotle]",

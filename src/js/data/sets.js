@@ -513,7 +513,8 @@ const SETDEX_PK = {
     "Cresselia": {
         "Commander Saturn #1": {"ability": "Levitate", "gender": "Female", "item": "Leftovers", "ivs": {"at": 31, "df": 31, "hp": 31, "sa": 31, "sd": 31, "sp": 31}, "level": 65, "moves": ["Calm Mind", "Lunar Dance", "Thunder", "Ice Beam"], "nature": "Jolly"},
         "Commander Saturn #2": {"ability": "Levitate", "gender": "Male", "item": "Leftovers", "ivs": {"at": 30, "df": 30, "hp": 30, "sa": 30, "sd": 30, "sp": 30}, "level": 94, "moves": ["Calm Mind", "Lunar Dance", "Thunder", "Ice Beam"], "nature": "Naughty"},
-        "Elite Four Lucian": {"ability": "Levitate", "gender": "Female", "item": "Lum Berry", "ivs": {"at": 31, "df": 31, "hp": 31, "sa": 31, "sd": 31, "sp": 31}, "level": 100, "moves": ["Lunar Dance", "Cosmic Power", "Psychic", "Ice Beam"], "nature": "Calm"}
+        "Elite Four Lucian": {"ability": "Levitate", "gender": "Female", "item": "Lum Berry", "ivs": {"at": 31, "df": 31, "hp": 31, "sa": 31, "sd": 31, "sp": 31}, "level": 100, "moves": ["Lunar Dance", "Cosmic Power", "Psychic", "Ice Beam"], "nature": "Calm"},
+        "Tower Tycoon Palmer #1": {"ability": "Levitate", "gender": "Female", "item": "Leftovers", "ivs": {"at": 31, "df": 31, "hp": 31, "sa": 31, "sd": 31, "sp": 31}, "level": 100, "moves": ["Psychic", "Ice Beam", "Signal Beam", "Lunar Dance"], "nature": "Lax"}
     },
     "Croagunk": {
         "Twins Liv & Liz": {"ability": "Dry Skin", "gender": "Female", "item": "Payapa Berry", "ivs": {"at": 31, "df": 31, "hp": 31, "sa": 31, "sd": 31, "sp": 31}, "level": 18, "moves": ["Focus Punch", "Vacuum Wave", "Poison Sting", "Fake Out"], "nature": "Lax"}
@@ -613,7 +614,8 @@ const SETDEX_PK = {
         "Galactic Triton #3": {"ability": "Thick Fat", "gender": "Male", "item": "Life Orb", "ivs": {"at": 31, "df": 31, "hp": 31, "sa": 31, "sd": 31, "sp": 31}, "level": 91, "moves": ["Hydro Pump", "Thunder", "Draco Meteor", "Hurricane"], "nature": "Bashful"},
         "Galactic Valetudo #2": {"ability": "Thick Fat", "gender": "Male", "item": "Quick Claw", "ivs": {"at": 31, "df": 31, "hp": 31, "sa": 31, "sd": 31, "sp": 31}, "level": 95, "moves": ["Hurricane", "Blizzard", "Dynamic Punch", "Zap Cannon"], "nature": "Careful"},
         "Gentleman Butler": {"ability": "Thick Fat", "gender": "Male", "item": "Choice Band", "ivs": {"at": 31, "df": 31, "hp": 31, "sa": 31, "sd": 31, "sp": 31}, "level": 58, "moves": ["Outrage", "Extreme Speed", "Superpower", "Sky Attack"], "nature": "Quiet"},
-        "Leader Byron": {"ability": "Thick Fat", "gender": "Male", "item": "Sitrus Berry", "ivs": {"at": 31, "df": 31, "hp": 31, "sa": 31, "sd": 31, "sp": 31}, "level": 62, "moves": ["Iron Tail", "Fire Spin", "Draco Meteor", "Extreme Speed"], "nature": "Lonely"}
+        "Leader Byron": {"ability": "Thick Fat", "gender": "Male", "item": "Sitrus Berry", "ivs": {"at": 31, "df": 31, "hp": 31, "sa": 31, "sd": 31, "sp": 31}, "level": 62, "moves": ["Iron Tail", "Fire Spin", "Draco Meteor", "Extreme Speed"], "nature": "Lonely"},
+        "Tower Tycoon Palmer #2": {"ability": "Thick Fat", "gender": "Male", "item": "Bright Powder", "ivs": {"at": 31, "df": 31, "hp": 31, "sa": 31, "sd": 31, "sp": 31}, "level": 100, "moves": ["Shadow Claw", "Dragon Rush", "Aqua Tail", "Draco Meteor"], "nature": "Modest"}
     },
     "Drapion": {
         "Galactic Io #3": {"ability": "Hyper Cutter", "gender": "Male", "item": "Razor Claw", "ivs": {"at": 31, "df": 31, "hp": 31, "sa": 31, "sd": 31, "sp": 31}, "level": 52, "moves": ["Acupressure", "Pursuit", "Poison Tail", "Aqua Tail"], "nature": "Quiet"},
@@ -1124,7 +1126,8 @@ const SETDEX_PK = {
     },
     "Heatran": {
         "Galactic Boss Cyrus #2": {"ability": "Flash Fire", "gender": "Male", "item": "Sitrus Berry", "ivs": {"at": 31, "df": 31, "hp": 31, "sa": 31, "sd": 31, "sp": 31}, "level": 94, "moves": ["Magma Storm", "Flash Cannon", "Dragon Pulse", "Explosion"], "nature": "Naughty"},
-        "Galactic Boss Cyrus #3": {"ability": "Flash Fire", "gender": "Male", "item": "Shuca Berry", "ivs": {"at": 30, "df": 30, "hp": 30, "sa": 30, "sd": 30, "sp": 30}, "level": 100, "moves": ["Iron Head", "Ancient Power", "Magma Storm", "Earth Power"], "nature": "Modest"}
+        "Galactic Boss Cyrus #3": {"ability": "Flash Fire", "gender": "Male", "item": "Shuca Berry", "ivs": {"at": 30, "df": 30, "hp": 30, "sa": 30, "sd": 30, "sp": 30}, "level": 100, "moves": ["Iron Head", "Ancient Power", "Magma Storm", "Earth Power"], "nature": "Modest"},
+        "Tower Tycoon Palmer #1": {"ability": "Flash Fire", "gender": "Male", "item": "Focus Sash", "ivs": {"at": 31, "df": 31, "hp": 31, "sa": 31, "sd": 31, "sp": 31}, "level": 100, "moves": ["Magma Storm", "Flash Cannon", "Earth Power", "Explosion"], "nature": "Calm"}
     },
     "Heracross": {
         "Battle Girl Carly": {"ability": "Guts", "gender": "Female", "item": "Salac Berry", "ivs": {"at": 31, "df": 31, "hp": 31, "sa": 31, "sd": 31, "sp": 31}, "level": 40, "moves": ["Megahorn", "Stone Edge", "Reversal", "Endure"], "nature": "Adamant"},
@@ -1720,7 +1723,8 @@ const SETDEX_PK = {
         "Pokémon Ranger Sam": {"ability": "Filter", "gender": "Female", "item": "Lum Berry", "ivs": {"at": 31, "df": 31, "hp": 31, "sa": 31, "sd": 31, "sp": 31}, "level": 48, "moves": ["Muddy Water", "Recover", "Dragon Pulse", "Ice Beam"], "nature": "Modest"},
         "Pokémon Trainer Cheryl @ Coronet Highlands": {"ability": "Marvel Scale", "gender": "Male", "item": "Leftovers", "ivs": {"at": 24, "df": 24, "hp": 24, "sa": 24, "sd": 24, "sp": 24}, "level": 100, "moves": ["Aqua Ring", "Icy Wind", "Muddy Water", "Recover"], "nature": "Quirky"},
         "Pokémon Trainer Cheryl @ Eterna Forest": {"ability": "Filter", "gender": "Female", "item": "Mystic Water", "ivs": {"at": 30, "df": 30, "hp": 30, "sa": 30, "sd": 30, "sp": 30}, "level": 21, "moves": ["Icy Wind", "Wrap", "Hypnosis", "Bubble"], "nature": "Hasty"},
-        "Swimmer Paige": {"ability": "Filter", "gender": "Female", "item": "Ganlon Berry", "ivs": {"at": 31, "df": 31, "hp": 31, "sa": 31, "sd": 31, "sp": 31}, "level": 91, "moves": ["Mirror Coat", "Recover", "Surf", "Ice Beam"], "nature": "Adamant"}
+        "Swimmer Paige": {"ability": "Filter", "gender": "Female", "item": "Ganlon Berry", "ivs": {"at": 31, "df": 31, "hp": 31, "sa": 31, "sd": 31, "sp": 31}, "level": 91, "moves": ["Mirror Coat", "Recover", "Surf", "Ice Beam"], "nature": "Adamant"},
+        "Tower Tycoon Palmer #2": {"ability": "Filter", "gender": "Male", "item": "Sitrus Berry", "ivs": {"at": 31, "df": 31, "hp": 31, "sa": 31, "sd": 31, "sp": 31}, "level": 100, "moves": ["Hypnosis", "Twister", "Whirlpool", "Moonlight"], "nature": "Hardy"}
     },
     "Miltank": {
         "Ace Trainer Laura": {"ability": "Scrappy", "gender": "Female", "item": "Leftovers", "ivs": {"at": 31, "df": 31, "hp": 31, "sa": 31, "sd": 31, "sp": 31}, "level": 70, "moves": ["Secret Power", "Milk Drink", "Counter", "Brick Break"], "nature": "Lonely"},
@@ -1762,7 +1766,8 @@ const SETDEX_PK = {
         "Leader Fantina": {"ability": "Levitate", "gender": "Female", "item": "Lum Berry", "ivs": {"at": 31, "df": 31, "hp": 31, "sa": 31, "sd": 31, "sp": 31}, "level": 38, "moves": ["Nasty Plot", "Power Gem", "Shadow Ball", "Aura Sphere"], "nature": "Gentle"},
         "Leader Fantina?": {"ability": "Levitate", "gender": "Female", "ivs": {"at": 31, "df": 31, "hp": 31, "sa": 31, "sd": 31, "sp": 31}, "level": 34, "moves": ["Mean Look", "Perish Song", "Protect", "Confuse Ray"], "nature": "Sassy"},
         "Maid Mocha": {"ability": "Levitate", "gender": "Female", "item": "Focus Sash", "ivs": {"at": 31, "df": 31, "hp": 31, "sa": 31, "sd": 31, "sp": 31}, "level": 62, "moves": ["Perish Song", "Destiny Bond", "Protect", "Pain Split"], "nature": "Careful"},
-        "Psychic Destiny": {"ability": "Levitate", "gender": "Female", "item": "Life Orb", "ivs": {"at": 31, "df": 31, "hp": 31, "sa": 31, "sd": 31, "sp": 31}, "level": 77, "moves": ["Thunder Wave", "Ominous Wind", "Aura Sphere", "Nasty Plot"], "nature": "Lonely"}
+        "Psychic Destiny": {"ability": "Levitate", "gender": "Female", "item": "Life Orb", "ivs": {"at": 31, "df": 31, "hp": 31, "sa": 31, "sd": 31, "sp": 31}, "level": 77, "moves": ["Thunder Wave", "Ominous Wind", "Aura Sphere", "Nasty Plot"], "nature": "Lonely"},
+        "Tower Tycoon Palmer #2": {"ability": "Levitate", "gender": "Male", "item": "Choice Specs", "ivs": {"at": 31, "df": 31, "hp": 31, "sa": 31, "sd": 31, "sp": 31}, "level": 100, "moves": ["Shadow Ball", "Mystical Fire", "Power Gem", "Thunderbolt"], "nature": "Hasty"}
     },
     "Moltres": {
         "Galactic Venus #5": {"ability": "Drought", "gender": "", "item": "Flame Plate", "ivs": {"at": 31, "df": 31, "hp": 31, "sa": 31, "sd": 31, "sp": 31}, "level": 93, "moves": ["Heat Wave", "Air Slash", "Solar Beam", "Hidden Power Fighting"], "nature": "Bashful"}
@@ -2129,7 +2134,8 @@ const SETDEX_PK = {
         "Tuber Jacky": {"ability": "Lightning Rod", "gender": "Male", "item": "Focus Sash", "ivs": {"at": 31, "df": 31, "hp": 31, "sa": 31, "sd": 31, "sp": 31}, "level": 46, "moves": ["Surf", "Thunder", "Grass Knot", "Hidden Power Ice"], "nature": "Naive"}
     },
     "Raikou": {
-        "Leader Volkner": {"ability": "Pressure", "gender": "", "item": "Lum Berry", "ivs": {"at": 30, "df": 30, "hp": 30, "sa": 30, "sd": 30, "sp": 30}, "level": 81, "moves": ["Calm Mind", "Scald", "Thunder", "Twister"], "nature": "Bashful"}
+        "Leader Volkner": {"ability": "Pressure", "gender": "", "item": "Lum Berry", "ivs": {"at": 30, "df": 30, "hp": 30, "sa": 30, "sd": 30, "sp": 30}, "level": 81, "moves": ["Calm Mind", "Scald", "Thunder", "Twister"], "nature": "Bashful"},
+        "Tower Tycoon Palmer #1": {"ability": "Pressure", "gender": "", "item": "Lum Berry", "ivs": {"at": 31, "df": 31, "hp": 31, "sa": 31, "sd": 31, "sp": 31}, "level": 100, "moves": ["Thunder", "Dragon Pulse", "Ancient Power", "Rest"], "nature": "Relaxed"}
     },
     "Ralts": {
         "Picnicker Diana": {"ability": "Trace", "gender": "Female", "item": "Custap Berry", "ivs": {"at": 31, "df": 31, "hp": 31, "sa": 31, "sd": 31, "sp": 31}, "level": 9, "moves": ["Destiny Bond", "Confusion", "Magical Leaf", "Icy Wind"], "nature": "Jolly"}
@@ -2200,6 +2206,7 @@ const SETDEX_PK = {
         "Elite Four Bertha": {"ability": "Solid Rock", "gender": "Male", "item": "Sitrus Berry", "ivs": {"at": 31, "df": 31, "hp": 31, "sa": 31, "sd": 31, "sp": 31}, "level": 100, "moves": ["Sand Tomb", "Rock Wrecker", "Megahorn", "Avalanche"], "nature": "Lax"},
         "Galactic Despina #1": {"ability": "Solid Rock", "gender": "Female", "item": "Passho Berry", "ivs": {"at": 31, "df": 31, "hp": 31, "sa": 31, "sd": 31, "sp": 31}, "level": 55, "moves": ["Rock Slide", "Rock Polish", "Stomp", "Megahorn"], "nature": "Careful"},
         "Galactic Squad Juliet": {"ability": "Solid Rock", "gender": "Female", "item": "Focus Band", "ivs": {"at": 30, "df": 30, "hp": 30, "sa": 30, "sd": 30, "sp": 30}, "level": 91, "moves": ["Sand Tomb", "Rock Slide", "Megahorn", "Swords Dance"], "nature": "Bold"},
+        "Tower Tycoon Palmer #2": {"ability": "Solid Rock", "gender": "Male", "item": "Focus Band", "ivs": {"at": 31, "df": 31, "hp": 31, "sa": 31, "sd": 31, "sp": 31}, "level": 100, "moves": ["Rock Polish", "Rock Wrecker", "Megahorn", "Thunder Punch"], "nature": "Bold"},
         "Worker Hugh": {"ability": "Solid Rock", "gender": "Male", "item": "Rindo Berry", "ivs": {"at": 31, "df": 31, "hp": 31, "sa": 31, "sd": 31, "sp": 31}, "level": 78, "moves": ["Bulldoze", "Rock Slide", "Earthquake", "Avalanche"], "nature": "Bashful"}
     },
     "Riolu": {
@@ -2260,7 +2267,8 @@ const SETDEX_PK = {
         "Galactic Luna #5": {"ability": "Intimidate", "gender": "Male", "item": "Draco Plate", "ivs": {"at": 30, "df": 30, "hp": 30, "sa": 30, "sd": 30, "sp": 30}, "level": 91, "moves": ["Dragon Claw", "Heat Wave", "Aerial Ace", "Brick Break"], "nature": "Quiet"},
         "Galactic Squad Amalthia": {"ability": "Intimidate", "gender": "Female", "item": "Yache Berry", "ivs": {"at": 31, "df": 31, "hp": 31, "sa": 31, "sd": 31, "sp": 31}, "level": 95, "moves": ["Dragon Pulse", "Heat Wave", "Air Slash", "Tailwind"], "nature": "Jolly"},
         "Pokémon Trainer Riley @ Coronet Highlands": {"ability": "Intimidate", "gender": "Male", "item": "Micle Berry", "ivs": {"at": 24, "df": 24, "hp": 24, "sa": 24, "sd": 24, "sp": 24}, "level": 100, "moves": ["Dragon Claw", "Aqua Tail", "Fire Fang", "Thunder Fang"], "nature": "Careful"},
-        "Roughneck Wyatt": {"ability": "Intimidate", "gender": "Male", "item": "Shell Bell", "ivs": {"at": 31, "df": 31, "hp": 31, "sa": 31, "sd": 31, "sp": 31}, "level": 96, "moves": ["Sky Attack", "Dragon Claw", "Earthquake", "Dragon Dance"], "nature": "Docile"}
+        "Roughneck Wyatt": {"ability": "Intimidate", "gender": "Male", "item": "Shell Bell", "ivs": {"at": 31, "df": 31, "hp": 31, "sa": 31, "sd": 31, "sp": 31}, "level": 96, "moves": ["Sky Attack", "Dragon Claw", "Earthquake", "Dragon Dance"], "nature": "Docile"},
+        "Tower Tycoon Palmer #2": {"ability": "Intimidate", "gender": "Male", "item": "Yache Berry", "ivs": {"at": 31, "df": 31, "hp": 31, "sa": 31, "sd": 31, "sp": 31}, "level": 100, "moves": ["Earthquake", "Dragon Dance", "Crunch", "Outrage"], "nature": "Timid"}
     },
     "Sandshrew": {
         "Camper Curtis": {"ability": "Rough Skin", "gender": "Male", "item": "Soft Sand", "ivs": {"at": 31, "df": 31, "hp": 31, "sa": 31, "sd": 31, "sp": 31}, "level": 9, "moves": ["Earth Power", "Aerial Ace", "Rock Throw", "Slash"], "nature": "Naive"}
@@ -3013,7 +3021,8 @@ const SETDEX_PK = {
         "Galactic Proteus #2": {"ability": "Technician", "gender": "Male", "item": "Focus Band", "ivs": {"at": 31, "df": 31, "hp": 31, "sa": 31, "sd": 31, "sp": 31}, "level": 100, "moves": ["Assist", "Sleep Talk"], "nature": "Mild"},
         "Ninja Boy Matthew": {"ability": "Technician", "gender": "Male", "item": "King's Rock", "ivs": {"at": 31, "df": 31, "hp": 31, "sa": 31, "sd": 31, "sp": 31}, "level": 65, "moves": ["Pursuit", "Ice Shard", "Low Kick", "Triple Axel"], "nature": "Relaxed"},
         "Pokémon Trainer Marley @ Coronet Highlands": {"ability": "Technician", "gender": "Female", "item": "Focus Sash", "ivs": {"at": 31, "df": 31, "hp": 31, "sa": 31, "sd": 31, "sp": 31}, "level": 100, "moves": ["Close Combat", "Poison Jab", "Night Slash", "Ice Punch"], "nature": "Timid"},
-        "Swimmer Paige": {"ability": "Technician", "gender": "Female", "item": "King's Rock", "ivs": {"at": 31, "df": 31, "hp": 31, "sa": 31, "sd": 31, "sp": 31}, "level": 90, "moves": ["Fake Out", "Triple Axel", "Surf", "Poison Jab"], "nature": "Mild"}
+        "Swimmer Paige": {"ability": "Technician", "gender": "Female", "item": "King's Rock", "ivs": {"at": 31, "df": 31, "hp": 31, "sa": 31, "sd": 31, "sp": 31}, "level": 90, "moves": ["Fake Out", "Triple Axel", "Surf", "Poison Jab"], "nature": "Mild"},
+        "Tower Tycoon Palmer #2": {"ability": "Technician", "gender": "Male", "item": "Focus Sash", "ivs": {"at": 31, "df": 31, "hp": 31, "sa": 31, "sd": 31, "sp": 31}, "level": 100, "moves": ["Dynamic Punch", "Gunk Shot", "Swords Dance", "Aerial Ace"], "nature": "Mild"}
     },
     "Weedle": {
         "Bug Catcher Logan": {"ability": "Shield Dust", "gender": "Male", "ivs": {"at": 31, "df": 31, "hp": 31, "sa": 31, "sd": 31, "sp": 31}, "level": 6, "moves": ["Bug Bite", "Poison Sting", "String Shot"], "nature": "Bashful"}

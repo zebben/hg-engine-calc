@@ -27,6 +27,8 @@ const PARTY_ORDER_PK = {
     "Worker Colin": ["Dunsparce", "Rhyhorn", "Slugma", "Machop"],
     "Scientist Jonathon": ["Aron", "Machop", "Omanyte", "Anorith", "Onix"],
     "Ruin Maniac Darius": ["Shieldon", "Kabuto", "Larvitar", "Magby", "Nosepass"],
+    "Tower Tycoon Palmer #1": ["Heatran", "Raikou", "Cresselia"],
+    "Tower Tycoon Palmer #2": ["Dragonite", "Rhyperior", "Milotic", "Mismagius", "Salamence", "Weavile"],
     "Leader Roark": ["Bonsly", "Lileep", "Gible", "Corsola", "Shuckle", "Cranidos"],
     "Pokémon Trainer Dawn @ Jubilife City [Prinplup]": ["Munchlax", "Swablu", "Buneary", "Turtwig", "Chimchar", "Prinplup"],
     "Pokémon Trainer Dawn @ Jubilife City [Grotle]": ["Munchlax", "Swablu", "Buneary", "Grotle", "Chimchar", "Piplup"],

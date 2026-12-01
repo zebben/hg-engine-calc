@@ -25,6 +25,8 @@ const TRAINER_AI_FLAGS_PK = {
     "Worker Colin": { Basic: 1, EvaluateAttack: 1, Expert: 1, Setup: 1, Risky: 0, DamagePriority: 0, BatonPass: 0, TagStrategy: 0, CheckHP: 0, Weather: 0, Harassment: 0 },
     "Scientist Jonathon": { Basic: 1, EvaluateAttack: 1, Expert: 1, Setup: 1, Risky: 0, DamagePriority: 0, BatonPass: 0, TagStrategy: 0, CheckHP: 0, Weather: 0, Harassment: 0 },
     "Ruin Maniac Darius": { Basic: 1, EvaluateAttack: 1, Expert: 1, Setup: 0, Risky: 0, DamagePriority: 0, BatonPass: 0, TagStrategy: 0, CheckHP: 0, Weather: 0, Harassment: 0 },
+    "Tower Tycoon Palmer #1": { Basic: 1, EvaluateAttack: 1, Expert: 1, Setup: 0, Risky: 0, DamagePriority: 0, BatonPass: 0, TagStrategy: 0, CheckHP: 0, Weather: 0, Harassment: 0 },
+    "Tower Tycoon Palmer #2": { Basic: 1, EvaluateAttack: 1, Expert: 1, Setup: 0, Risky: 1, DamagePriority: 0, BatonPass: 0, TagStrategy: 0, CheckHP: 0, Weather: 0, Harassment: 0 },
     "Leader Roark": { Basic: 1, EvaluateAttack: 1, Expert: 1, Setup: 0, Risky: 1, DamagePriority: 0, BatonPass: 0, TagStrategy: 0, CheckHP: 0, Weather: 0, Harassment: 0 },
     "Pokémon Trainer Dawn @ Jubilife City [Prinplup]": { Basic: 1, EvaluateAttack: 1, Expert: 1, Setup: 0, Risky: 0, DamagePriority: 0, BatonPass: 0, TagStrategy: 0, CheckHP: 0, Weather: 0, Harassment: 0 },
     "Pokémon Trainer Dawn @ Jubilife City [Grotle]": { Basic: 1, EvaluateAttack: 1, Expert: 1, Setup: 0, Risky: 0, DamagePriority: 0, BatonPass: 0, TagStrategy: 0, CheckHP: 0, Weather: 0, Harassment: 0 },
