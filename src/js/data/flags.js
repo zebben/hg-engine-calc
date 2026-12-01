@@ -752,7 +752,7 @@ const FLAGS_PK = {
             "Veteran Anton",
             "Ace Trainer Tenzing",
             "Skier Mirabelle",
-            "Skier Isaiah",
+            "Skier Anas",
             "Skier Savannah",
             "Ace Trainer Alicia",
             "Leader Candice",
