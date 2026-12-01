@@ -777,7 +777,7 @@ const ITEMS = {
         desc: "A consumable held item that restores 100 HP if the Pokémon's HP falls below 50%.",
         pluck: "None",
         fling: ["None", 30],
-        naturalGift: [250, "mystery"],
+        naturalGift: [0, -1],
         search: true
     },
     redshard: {
