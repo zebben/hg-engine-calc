@@ -2474,6 +2474,22 @@ const LOCATIONS = {
         metLocationId: 102,
         search: true,
     },
+    galactichq: {
+        id: "galactichq",
+        name: "Galactic HQ",
+        coords: [],
+        sublocations: [],
+        desc: "",
+        encounters: [
+            {'species': 'drowzee', 'chance': 20, 'minLevel': 1, 'maxLevel': 1, 'method': 'egg'},
+            {'species': 'zigzagoon', 'chance': 20, 'minLevel': 1, 'maxLevel': 1, 'method': 'egg'},
+            {'species': 'poochyena', 'chance': 20, 'minLevel': 1, 'maxLevel': 1, 'method': 'egg'},
+            {'species': 'gulpin', 'chance': 20, 'minLevel': 1, 'maxLevel': 1, 'method': 'egg'},
+            {'species': 'cacnea', 'chance': 20, 'minLevel': 1, 'maxLevel': 1, 'method': 'egg'}
+        ],
+        metLocationId: 71,
+        search: true,
+    },
     route214: {
         id: "route214",
         name: "Route 214",
@@ -6405,22 +6421,6 @@ const LOCATIONS = {
             {'species': 'lapras', 'chance': 1, 'minLevel': 45, 'maxLevel': 65, 'method': 'surf'}
         ],
         metLocationId: 78,
-        search: true,
-    },
-    galactichq: {
-        id: "galactichq",
-        name: "Galactic HQ",
-        coords: [],
-        sublocations: [],
-        desc: "",
-        encounters: [
-            {'species': 'drowzee', 'chance': 20, 'minLevel': 1, 'maxLevel': 1, 'method': 'egg'},
-            {'species': 'zigzagoon', 'chance': 20, 'minLevel': 1, 'maxLevel': 1, 'method': 'egg'},
-            {'species': 'poochyena', 'chance': 20, 'minLevel': 1, 'maxLevel': 1, 'method': 'egg'},
-            {'species': 'gulpin', 'chance': 20, 'minLevel': 1, 'maxLevel': 1, 'method': 'egg'},
-            {'species': 'cacnea', 'chance': 20, 'minLevel': 1, 'maxLevel': 1, 'method': 'egg'}
-        ],
-        metLocationId: 71,
         search: true,
     },
     mtcoronet2f: {
