@@ -3643,7 +3643,7 @@ const MOVES = {
         secondaryChance: 0,
         priority: -1,
         target: "normal",
-        effect: "This move is permanently replaced by the last move used by the target.",
+        effect: "Allows the user to copy the stance of its target, essentially acting the same way as <span data-target=\"move/transform\">Transform</span>. This move fails in weather (except Fog) and Gravity.",
         hits: 1,
         flags: [],
         machine: 0,
