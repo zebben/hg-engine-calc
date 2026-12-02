@@ -17,8 +17,8 @@ const CHANGELOG = `
 
 If you're new here, make sure to check out the Settings tab and set your selected trainer gender and starter Pokémon, in order for the calculator to navigate to the correct rival sets. Good luck, have fun!`
 .trim().replaceAll("\n", "\\n").replaceAll('"', "'");
-const CURRENT_LUA_VERSION = "1.5.2";
-const MINIMUM_LUA_VERSION = "1.4";
+const CURRENT_LUA_VERSION = "1.6";
+const MINIMUM_LUA_VERSION = "1.5.2";
 
 // update version
 function makeCachebuster(template, output) {

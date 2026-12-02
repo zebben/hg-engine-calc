@@ -178,7 +178,8 @@ function addSavePokemon(array, dead) {
 	pokemon.level = level;
 	pokemon.nature = nature.name;
 	pokemon.ivs = {hp: hp, at: atk, df: def, sa: spa, sd: spd, sp: spe};
-	pokemon.moves = [move1.calcName];
+	pokemon.moves = [];
+	if (move1) pokemon.moves.push(move1.calcName);
 	if (move2) pokemon.moves.push(move2.calcName);
 	if (move3) pokemon.moves.push(move3.calcName);
 	if (move4) pokemon.moves.push(move4.calcName);
