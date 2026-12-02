@@ -7,11 +7,12 @@ const crypto = require('crypto');
 
 const rootDir = '.';
 
-const VERSION = "1.8.4";
+const VERSION = "1.8.5";
 const CHANGELOG = `
 - Updated to The Pumpkin Patch (v1.2.1)!
 
-- Moved Galactic HQ further up in the location list to a more accurate position.
+- Removed the "RageCandyBar" Natural Gift effect.
+- Moved Galactic HQ and Pokémon Mansion further up in the location list to more accurate positions.
 - Updated an incorrect trainer flag.
 
 If you're new here, make sure to check out the Settings tab and set your selected trainer gender and starter Pokémon, in order for the calculator to navigate to the correct rival sets. Good luck, have fun!`
