@@ -114,10 +114,10 @@ function loadDexEntry(entryID) {
                             evoFromMethod += `Evolves from female <span data-target=\"species/${species.prevo}\">${SPECIES[species.prevo].name}</span> by using a <span data-target=\"item/${evo.extra}\">${ITEMS[evo.extra].name}</span>`
                             break;
                         case "Item (Day)":
-                            evoFromMethod += `Evolves from <span data-target=\"species/${species.prevo}\">${SPECIES[species.prevo].name}</span> by using a <span data-target=\"item/${evo.extra}\">${ITEMS[evo.extra].name}</span> at day`
+                            evoFromMethod += `Evolves from <span data-target=\"species/${species.prevo}\">${SPECIES[species.prevo].name}</span> when leveled up at day while holding a <span data-target=\"item/${evo.extra}\">${ITEMS[evo.extra].name}</span>`
                             break;
                         case "Item (Night)":
-                            evoFromMethod += `Evolves from <span data-target=\"species/${species.prevo}\">${SPECIES[species.prevo].name}</span> by using a <span data-target=\"item/${evo.extra}\">${ITEMS[evo.extra].name}</span> at night`
+                            evoFromMethod += `Evolves from <span data-target=\"species/${species.prevo}\">${SPECIES[species.prevo].name}</span> when leveled up at night while holding a <span data-target=\"item/${evo.extra}\">${ITEMS[evo.extra].name}</span>`
                             break;
                         case "Move learned":
                             evoFromMethod += `Evolves from <span data-target=\"species/${species.prevo}\">${SPECIES[species.prevo].name}</span> when leveled up after learning <span data-target=\"move/${evo.extra}\">${MOVES[evo.extra].name}</span>`
@@ -183,10 +183,10 @@ function loadDexEntry(entryID) {
                             evoToMethod += `Evolves to female <span data-target=\"species/${evo.species}\">${SPECIES[evo.species].name}</span> by using a <span data-target=\"item/${evo.extra}\">${ITEMS[evo.extra].name}</span>`
                             break;
                         case "Item (Day)":
-                            evoToMethod += `Evolves to <span data-target=\"species/${evo.species}\">${SPECIES[evo.species].name}</span> by using a <span data-target=\"item/${evo.extra}\">${ITEMS[evo.extra].name}</span> at day`
+                            evoToMethod += `Evolves to <span data-target=\"species/${evo.species}\">${SPECIES[evo.species].name}</span> when leveled up at day while holding a <span data-target=\"item/${evo.extra}\">${ITEMS[evo.extra].name}</span>`
                             break;
                         case "Item (Night)":
-                            evoToMethod += `Evolves to <span data-target=\"species/${evo.species}\">${SPECIES[evo.species].name}</span> by using a <span data-target=\"item/${evo.extra}\">${ITEMS[evo.extra].name}</span> at night`
+                            evoToMethod += `Evolves to <span data-target=\"species/${evo.species}\">${SPECIES[evo.species].name}</span> when leveled up at night while holding a <span data-target=\"item/${evo.extra}\">${ITEMS[evo.extra].name}</span>`
                             break;
                         case "Move learned":
                             evoToMethod += `Evolves to <span data-target=\"species/${evo.species}\">${SPECIES[evo.species].name}</span> when leveled up after learning <span data-target=\"move/${evo.extra}\">${MOVES[evo.extra].name}</span>`
