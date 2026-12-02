@@ -7,14 +7,12 @@ const crypto = require('crypto');
 
 const rootDir = '.';
 
-const VERSION = "1.8.7";
+const VERSION = "1.8.8";
 const CHANGELOG = `
 - Updated to The Pumpkin Patch (v1.2.1)!
 - Updated the Lua script to 1.6. You can update using the link at the bottom of the calculator.
 
-- Removed the "RageCandyBar" Natural Gift effect.
-- Moved Galactic HQ, Pokémon Mansion, and Route 220 further up in the location list to more accurate positions.
-- Updated an incorrect trainer flag.
+- Fixed some incorrect evolution methods.
 
 If you're new here, make sure to check out the Settings tab and set your selected trainer gender and starter Pokémon, in order for the calculator to navigate to the correct rival sets. Good luck, have fun!`
 .trim().replaceAll("\n", "\\n").replaceAll('"', "'");
