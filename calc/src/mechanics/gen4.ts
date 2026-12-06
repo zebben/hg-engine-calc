@@ -432,14 +432,10 @@ export function calculateBasePowerDPP(
     // 20 -> 40 -> 60
   case 'Fury Cutter':
   case 'Triple Axel':
-    basePower = hit * 20;
-    desc.moveBP = move.hits === 2 ? 60 : move.hits === 3 ? 120 : 20;
-    break;
-    // 30 -> 60 -> 90
   case 'Triple Kick':
   case 'Rock Wrecker':
-    basePower = hit * 30;
-    desc.moveBP = move.hits === 2 ? 90 : move.hits === 3 ? 180 : 30;
+    basePower = hit * 20;
+    desc.moveBP = move.hits === 2 ? 60 : move.hits === 3 ? 120 : 20;
     break;
   case 'Trump Card':
     basePower = 200;
