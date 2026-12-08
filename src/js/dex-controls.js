@@ -358,7 +358,7 @@ function loadDexEntry(entryID) {
                     }
                     for (var fullMethod in encounters) {
                         var encounter = encounters[fullMethod];
-                        var dupe = dupes.includes(location.id);
+                        var dupe = dupes.includes((Object.values(LOCATIONS).find(x => x.sublocations.includes(location.id)) ?? location).id);
                         var data = encounter.chance ? `${encounter.chance}%` : `-`;
                         var minLevel = encounter.minLevel;
                         var maxLevel = encounter.maxLevel;
