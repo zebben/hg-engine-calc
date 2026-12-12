@@ -7,12 +7,9 @@ const crypto = require('crypto');
 
 const rootDir = '.';
 
-const VERSION = "1.8.10";
+const VERSION = "1.8.11";
 const CHANGELOG = `
-- Updated to The Pumpkin Patch (v1.2.1)!
-- Updated the Lua script to 1.6. You can update using the link at the bottom of the calculator.
-
-- Fixed some duped locations not getting correctly marked.
+- Fixed some out of order trainers in Galactic HQ.
 
 If you're new here, make sure to check out the Settings tab and set your selected trainer gender and starter Pokémon, in order for the calculator to navigate to the correct rival sets. Good luck, have fun!`
 .trim().replaceAll("\n", "\\n").replaceAll('"', "'");
