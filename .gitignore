@@ -14,3 +14,4 @@ npm-debug.log
 *.sh
 src/img/*/
 src/img/.gitignore
+.idea/

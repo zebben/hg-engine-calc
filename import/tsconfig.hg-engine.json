@@ -1,0 +1,9 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "types": ["node"],
+    "typeRoots": ["../calc/node_modules/@types"],
+    "tsBuildInfoFile": "dist/hg-engine.tsbuildinfo"
+  },
+  "include": ["src/hg-engine/**/*.ts"]
+}
