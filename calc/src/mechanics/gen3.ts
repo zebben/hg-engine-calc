@@ -159,43 +159,48 @@ export function calculateADV(
 
   baseDamage = calculateFinalModsADV(baseDamage, attacker, move, field, desc, isCritical);
 
-  baseDamage = Math.floor(baseDamage * typeEffectiveness);
-  result.damage = [];
+  baseDamage = Math.floor(baseDamage * type1Effectiveness);
+  baseDamage = Math.floor(baseDamage * type2Effectiveness);
+  const damage = [];
   for (let i = 85; i <= 100; i++) {
-    result.damage[i - 85] = Math.max(1, Math.floor((baseDamage * i) / 100));
+    damage[i - 85] = Math.max(1, Math.floor((baseDamage * i) / 100));
   }
+  result.damage = damage;
 
-  if ((move.dropsStats && move.timesUsed! > 1) || move.hits > 1) {
+  if (move.timesUsed! > 1 || move.hits > 1) {
     // store boosts so intermediate boosts don't show.
     const origDefBoost = desc.defenseBoost;
     const origAtkBoost = desc.attackBoost;
     let numAttacks = 1;
-    if (move.dropsStats && move.timesUsed! > 1) {
+    if (move.timesUsed! > 1) {
       desc.moveTurns = `over ${move.timesUsed} turns`;
       numAttacks = move.timesUsed!;
     } else {
       numAttacks = move.hits;
     }
     let usedItems = [false, false];
+    const damageMatrix = [damage];
     for (let times = 1; times < numAttacks; times++) {
       usedItems = checkMultihitBoost(gen, attacker, defender, move,
         field, desc, usedItems[0], usedItems[1]);
       const newAt = calculateAttackADV(gen, attacker, defender, move, desc, isCritical);
-      let newBp = calculateBasePowerADV(attacker, defender, move, desc);
+      let newBp = calculateBasePowerADV(attacker, defender, move, desc, times + 1);
       newBp = calculateBPModsADV(attacker, move, desc, newBp);
       let newBaseDmg = Math.floor(
         Math.floor((Math.floor((2 * lv) / 5 + 2) * newAt * newBp) / df) / 50
       );
       newBaseDmg = calculateFinalModsADV(newBaseDmg, attacker, move, field, desc, isCritical);
-      newBaseDmg = Math.floor(newBaseDmg * typeEffectiveness);
+      newBaseDmg = Math.floor(newBaseDmg * type1Effectiveness);
+      newBaseDmg = Math.floor(newBaseDmg * type2Effectiveness);
 
-      let damageMultiplier = 85;
-      result.damage = result.damage.map(affectedAmount => {
-        const newFinalDamage = Math.max(1, Math.floor((newBaseDmg * damageMultiplier) / 100));
-        damageMultiplier++;
-        return affectedAmount + newFinalDamage;
-      });
+      const damage = [];
+      for (let i = 85; i <= 100; i++) {
+        const newFinalDamage = Math.max(1, Math.floor((newBaseDmg * i) / 100));
+        damage[i - 85] = newFinalDamage;
+      }
+      damageMatrix[times] = damage;
     }
+    result.damage = damageMatrix;
     desc.defenseBoost = origDefBoost;
     desc.attackBoost = origAtkBoost;
   }
@@ -264,6 +269,7 @@ export function calculateBPModsADV(
     basePower = Math.floor(basePower * 1.5);
     desc.attackerAbility = attacker.ability;
   }
+
   return basePower;
 }
 
@@ -277,7 +283,7 @@ export function calculateAttackADV(
 ) {
   const isPhysical = move.category === 'Physical';
   const attackStat = isPhysical ? 'atk' : 'spa';
-  desc.attackEVs = getStatDescriptionText(gen, attacker, attackStat, attacker.nature);
+  desc.attackEVs = getStatDescriptionText(gen, attacker, attackStat);
 
   let at = attacker.rawStats[attackStat];
 
@@ -286,7 +292,8 @@ export function calculateAttackADV(
     desc.attackerAbility = attacker.ability;
   }
 
-  if (!attacker.hasItem('Sea Incense') && move.hasType(getItemBoostType(attacker.item))) {
+  if (!attacker.hasItem('Sea Incense') && (move.hasType(getItemBoostType(attacker.item))) ||
+    (move.named('Struggle') && getItemBoostType(attacker.item) === 'Normal')) {
     at = Math.floor(at * 1.1);
     desc.attackerItem = attacker.item;
   } else if (attacker.hasItem('Sea Incense') && move.hasType('Water')) {
@@ -337,7 +344,7 @@ export function calculateDefenseADV(
 ) {
   const isPhysical = move.category === 'Physical';
   const defenseStat = isPhysical ? 'def' : 'spd';
-  desc.defenseEVs = getStatDescriptionText(gen, defender, defenseStat, defender.nature);
+  desc.defenseEVs = getStatDescriptionText(gen, defender, defenseStat);
 
   let df = defender.rawStats[defenseStat];
 
@@ -394,11 +401,6 @@ function calculateFinalModsADV(
     }
   }
 
-  if (move.named('Pursuit') && field.defenderSide.isSwitching === 'out') {
-    baseDamage = Math.floor(baseDamage * 2);
-    desc.isSwitching = 'out';
-  }
-
   if (field.gameType !== 'Singles' && move.target === 'allAdjacentFoes') {
     baseDamage = Math.floor(baseDamage / 2);
   }
@@ -427,9 +429,19 @@ function calculateFinalModsADV(
     desc.isCritical = true;
   }
 
+  if (move.named('Pursuit') && field.defenderSide.isSwitching === 'out') {
+    baseDamage = Math.floor(baseDamage * 2);
+    desc.isSwitching = 'out';
+  }
+
   if (move.named('Weather Ball') && field.weather) {
     baseDamage *= 2;
     desc.moveBP = move.bp * 2;
+  }
+
+  if (field.attackerSide.isCharge && move.hasType('Electric')) {
+    baseDamage *= 2;
+    desc.isCharge = true;
   }
 
   if (field.attackerSide.isHelpingHand) {

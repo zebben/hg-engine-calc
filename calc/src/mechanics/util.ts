@@ -30,12 +30,12 @@ const EV_ITEMS = [
 export function isGrounded(pokemon: Pokemon, field: Field) {
   return (field.isGravity || pokemon.hasItem('Iron Ball') ||
     (!pokemon.hasType('Flying') &&
-      !pokemon.hasAbility('Levitate') &&
+      !pokemon.hasAbility('Levitate', 'Eelevate') &&
       !pokemon.hasItem('Air Balloon')));
 }
 
 export function getModifiedStat(stat: number, mod: number, gen?: Generation) {
-  if (gen && gen.num < 3) {
+  if (gen && (gen.num === 1 || gen.num === 2)) {
     if (mod >= 0) {
       const pastGenBoostTable = [1, 1.5, 2, 2.5, 3, 3.5, 4];
       stat = Math.floor(stat * pastGenBoostTable[mod]);
@@ -92,9 +92,7 @@ export function computeFinalStats(
 export function getFinalSpeed(gen: Generation, pokemon: Pokemon, field: Field, side: Side) {
   const weather = field.weather || '';
   const terrain = field.terrain;
-  let boosts = pokemon.boosts.spe;
-  if (pokemon.hasAbility('Simple')) boosts = Math.abs(boosts) < 4 ? boosts * 2 : boosts > 0 ? Math.min(boosts * 2, 6) : Math.max(boosts * 2, -6);
-  let speed = getModifiedStat(pokemon.rawStats.spe, boosts, gen);
+  let speed = getModifiedStat(pokemon.rawStats.spe, pokemon.boosts.spe, gen);
   const speedMods = [];
 
   if (side.isTailwind) speedMods.push(8192);
@@ -117,17 +115,21 @@ export function getFinalSpeed(gen: Generation, pokemon: Pokemon, field: Field, s
     speedMods.push(6144);
   }
 
-  if (pokemon.hasItem('Choice Scarf')) {
-    speedMods.push(6144);
-  } else if (pokemon.hasItem('Iron Ball', ...EV_ITEMS)) {
-    speedMods.push(2048);
-  } else if (pokemon.hasItem('Quick Powder') && pokemon.named('Ditto')) {
-    speedMods.push(8192);
+  if (!(pokemon.hasAbility('Unburden') && pokemon.abilityOn)) {
+    // Unburden active implies item no longer present
+    if (pokemon.hasItem('Choice Scarf')) {
+      speedMods.push(6144);
+    } else if (pokemon.hasItem('Iron Ball', ...EV_ITEMS)) {
+      speedMods.push(2048);
+    } else if (pokemon.hasItem('Quick Powder') && pokemon.named('Ditto')) {
+      speedMods.push(8192);
+    }
   }
 
   speed = OF32(pokeRound((speed * chainMods(speedMods, 410, 131172)) / 4096));
   if (pokemon.hasStatus('par') && !pokemon.hasAbility('Quick Feet')) {
-    speed = Math.floor(OF32(speed * (gen.num < 7 ? 25 : 50)) / 100);
+    // gen.num = 0 means it's Pokemon Champions
+    speed = Math.floor(OF32(speed * (gen.num >= 7 || gen.num === 0 ? 50 : 25)) / 100);
   }
 
   speed = Math.min(gen.num <= 2 ? 999 : 10000, speed);
@@ -148,6 +150,8 @@ export function getMoveEffectiveness(
     return 1;
   } else if (move.named('Freeze-Dry') && type === 'Water') {
     return 2;
+  } else if (move.named('Nihil Light') && type === 'Fairy') {
+    return 1;
   } else {
     let effectiveness = gen.types.get(toID(move.type))!.effectiveness[type]!;
     if (effectiveness === 0 && isRingTarget) {
@@ -176,22 +180,28 @@ export function checkTeraformZero(pokemon: Pokemon, field: Field) {
 
 export function checkForecast(pokemon: Pokemon, weather?: Weather) {
   if (pokemon.hasAbility('Forecast') && pokemon.named('Castform')) {
+    let id: ID;
     switch (weather) {
     case 'Sun':
     case 'Harsh Sunshine':
-      pokemon.types = ['Fire'];
+      id = toID('Castform-Sunny');
       break;
     case 'Rain':
     case 'Heavy Rain':
-      pokemon.types = ['Water'];
+      id = toID('Castform-Rainy');
       break;
     case 'Hail':
     case 'Snow':
-      pokemon.types = ['Ice'];
+      id = toID('Castform-Snowy');
       break;
     default:
-      pokemon.types = ['Normal'];
+      id = toID('Castform');
     }
+    const species = pokemon.gen.species.get(id);
+    if (!species || species.id === pokemon.species.id) return; // no forme change
+    pokemon.species = species;
+    pokemon.types = species.types;
+    pokemon.name = species.name;
   }
 }
 
@@ -207,17 +217,27 @@ export function checkItem(pokemon: Pokemon, magicRoomActive?: boolean) {
   }
 }
 
-export function checkWonderRoom(pokemon: Pokemon, wonderRoomActive?: boolean) {
+export function checkRawStatChanges(
+  pokemon: Pokemon,
+  powerTrickActive?: boolean,
+  wonderRoomActive?: boolean,
+) {
+  if (powerTrickActive) {
+    [pokemon.rawStats.atk, pokemon.rawStats.def] = [pokemon.rawStats.def, pokemon.rawStats.atk];
+  }
   if (wonderRoomActive) {
     [pokemon.rawStats.def, pokemon.rawStats.spd] = [pokemon.rawStats.spd, pokemon.rawStats.def];
   }
+//  Power Trick acts first - the two checks could be separated into their own
+//  functions, but keeping them together ensures they apply in the correct order
 }
 
 export function checkIntimidate(gen: Generation, source: Pokemon, target: Pokemon) {
   const blocked =
     target.hasAbility('Clear Body', 'White Smoke', 'Hyper Cutter', 'Full Metal Body') ||
     // More abilities now block Intimidate in Gen 8+ (DaWoblefet, Cloudy Mistral)
-    (gen.num >= 8 && target.hasAbility('Inner Focus', 'Own Tempo', 'Oblivious', 'Scrappy')) ||
+    ((gen.num >= 8 || gen.num === 0) &&
+      target.hasAbility('Inner Focus', 'Own Tempo', 'Oblivious', 'Scrappy')) ||
     target.hasItem('Clear Amulet');
   if (source.hasAbility('Intimidate') && source.abilityOn && !blocked) {
     if (target.hasAbility('Contrary', 'Defiant', 'Guard Dog')) {
@@ -247,39 +267,33 @@ export function checkDownload(source: Pokemon, target: Pokemon, wonderRoomActive
   }
 }
 
-export function checkIntrepidSword(source: Pokemon, gen: Generation) {
-  if (source.hasAbility('Intrepid Sword') && gen.num > 7) {
-    source.boosts.atk = Math.min(6, source.boosts.atk + 1);
-  }
-}
-
-export function checkDauntlessShield(source: Pokemon, gen: Generation) {
-  if (source.hasAbility('Dauntless Shield') && gen.num > 7) {
-    source.boosts.def = Math.min(6, source.boosts.def + 1);
-  }
-}
-
 export function checkWindRider(source: Pokemon, attackingSide: Side) {
   if (source.hasAbility('Wind Rider') && attackingSide.isTailwind) {
     source.boosts.atk = Math.min(6, source.boosts.atk + 1);
   }
 }
 
-export function checkEmbody(source: Pokemon, gen: Generation) {
-  if (gen.num < 9) return;
-  switch (source.ability) {
-  case 'Embody Aspect (Cornerstone)':
-    source.boosts.def = Math.min(6, source.boosts.def + 1);
-    break;
-  case 'Embody Aspect (Hearthflame)':
+export function checkEntryBoostAbilities(source: Pokemon, gen: Generation) {
+  if (source.hasAbility('Intrepid Sword') && (gen.num === 8 || source.abilityOn)) {
     source.boosts.atk = Math.min(6, source.boosts.atk + 1);
-    break;
-  case 'Embody Aspect (Teal)':
+  } else if (source.hasAbility('Dauntless Shield') && (gen.num === 8 || source.abilityOn)) {
+    source.boosts.def = Math.min(6, source.boosts.def + 1);
+  } else if (source.hasAbility('Embody Aspect (Teal)') && source.named('Ogerpon-Teal-Tera')) {
     source.boosts.spe = Math.min(6, source.boosts.spe + 1);
-    break;
-  case 'Embody Aspect (Wellspring)':
+  } else if (
+    source.hasAbility('Embody Aspect (Hearthflame)') && source.named('Ogerpon-Hearthflame-Tera')
+  ) {
+    source.boosts.atk = Math.min(6, source.boosts.atk + 1);
+  } else if (
+    source.hasAbility('Embody Aspect (Wellspring)') && source.named('Ogerpon-Wellspring-Tera')
+  ) {
     source.boosts.spd = Math.min(6, source.boosts.spd + 1);
-    break;
+  } else if (
+    source.hasAbility('Embody Aspect (Cornerstone)') && source.named('Ogerpon-Cornerstone-Tera')
+  ) {
+    source.boosts.def = Math.min(6, source.boosts.def + 1);
+  } else if (source.hasAbility('Special Order')) {
+    source.boosts.spa = Math.min(6, source.boosts.spa + 1);
   }
 }
 
@@ -559,9 +573,17 @@ export function getFinalDamage(
  * @param target Target pokemon (after stat modifications)
  * @returns 'Physical' | 'Special'
  */
-export function getShellSideArmCategory(source: Pokemon, target: Pokemon): MoveCategory {
-  const physicalDamage = source.stats.atk / target.stats.def;
-  const specialDamage = source.stats.spa / target.stats.spd;
+export function getShellSideArmCategory(
+  source: Pokemon,
+  target: Pokemon,
+  wonderRoomActive?: boolean
+): MoveCategory {
+  let physicalDamage = source.stats.atk / target.stats.def;
+  let specialDamage = source.stats.spa / target.stats.spd;
+  if (wonderRoomActive) {
+    physicalDamage = source.stats.atk / target.stats.spd;
+    specialDamage = source.stats.spa / target.stats.def;
+  }
   return physicalDamage > specialDamage ? 'Physical' : 'Special';
 }
 
@@ -637,15 +659,34 @@ export function getStatDescriptionText(
   gen: Generation,
   pokemon: Pokemon,
   stat: StatID,
-  natureName?: NatureName
+  powerTrickActive?: boolean,
+  wonderRoomActive?: boolean,
 ): string {
-  const nature = gen.natures.get(toID(natureName))!;
-  let desc = pokemon.ivs[stat] +
-    (stat === 'hp' || nature.plus === nature.minus ? ''
-    : nature.plus === stat ? '+'
-    : nature.minus === stat ? '-'
-    : '') + ' ' +
-     Stats.displayStat(stat);
+  const initialStat: StatID = stat;
+  if (wonderRoomActive) {
+    if (stat === 'def') {
+      stat = 'spd';
+    } else if (stat === 'spd') {
+      stat = 'def';
+    }
+  }
+  if (powerTrickActive) {
+    if (stat === 'atk') {
+      stat = 'def';
+    } else if (stat === 'def') {
+      stat = 'atk';
+    }
+  }
+  //  decoding what checkRawStatChanges does
+  const nature = gen.natures.get(toID(pokemon.nature))!;
+  let desc = pokemon.evs[stat] +
+    (stat === 'hp' || nature.plus === nature.minus ? ' '
+    : nature.plus === stat ? '+ '
+    : nature.minus === stat ? '- '
+    : ' ') + Stats.displayStat(initialStat);
+  if (stat !== initialStat) desc += ' (' + Stats.displayStat(stat) + ')';
+  const iv = pokemon.ivs[stat];
+  if (iv !== 31) desc += ` ${iv} IVs`;
   return desc;
 }
 

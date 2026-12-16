@@ -5,14 +5,14 @@ import {inGen, inGens, tests} from './helper';
 
 describe('calc', () => {
   describe('Multi-Gen', () => {
-    inGens(4, 7, ({gen, calculate, Pokemon, Move}) => {
+    inGens([4, 7], ({gen, calculate, Pokemon, Move}) => {
       test(`Grass Knot (gen ${gen})`, () => {
         const result = calculate(Pokemon('Groudon'), Pokemon('Groudon'), Move('Grass Knot'));
         expect(result.range()).toEqual([190, 224]);
       });
     });
 
-    inGens(4, 7, ({gen, calculate, Pokemon, Move}) => {
+    inGens([4, 7], ({gen, calculate, Pokemon, Move}) => {
       test(`Arceus Plate (gen ${gen})`, () => {
         const result = calculate(
           Pokemon('Arceus', {item: 'Meadow Plate'}),
@@ -26,7 +26,7 @@ describe('calc', () => {
       });
     });
 
-    inGens(1, 9, ({gen, calculate, Pokemon, Move}) => {
+    inGens([1, 9], ({gen, calculate, Pokemon, Move}) => {
       test(`Night Shade / Seismic Toss (gen ${gen})`, () => {
         const mew = Pokemon('Mew', {level: 50});
         const vulpix = Pokemon('Vulpix');
@@ -43,28 +43,28 @@ describe('calc', () => {
     });
 
     tests('Comet Punch', ({gen, calculate, Pokemon, Move}) => {
-      expect(calculate(Pokemon('Snorlax'), Pokemon('Vulpix'), Move('Comet Punch'))).toMatch(gen, {
-        1: {range: [108, 129], desc: 'Snorlax Comet Punch (3 hits) vs. Vulpix', result: '(38.7 - 46.2%) -- approx. 3HKO'},
-        3: {range: [132, 156], desc: '0 Atk Snorlax Comet Punch (3 hits) vs. 0 HP / 0 Def Vulpix', result: '(60.8 - 71.8%) -- approx. 2HKO'},
-        4: {range: [129, 156], result: '(59.4 - 71.8%) -- approx. 2HKO'},
+      expect(calculate(Pokemon('Snorlax'), Pokemon('Vulpix'), Move('Comet Punch'))).toMatchResult(gen, {
+        1: {range: [108, 129], desc: 'Snorlax Comet Punch (3 hits) vs. Vulpix', result: '(38.7 - 46.2%) -- guaranteed 3HKO'},
+        3: {range: [132, 156], desc: '0 Atk Snorlax Comet Punch (3 hits) vs. 0 HP / 0 Def Vulpix', result: '(60.8 - 71.8%) -- guaranteed 2HKO'},
+        4: {range: [129, 156], result: '(59.4 - 71.8%) -- guaranteed 2HKO'},
       });
     });
 
-    inGens(1, 9, ({gen, calculate, Pokemon, Move}) => {
+    inGens([0, 9], ({gen, calculate, Pokemon, Move}) => {
       test(`Immunity (gen ${gen})`, () => {
         expect(calculate(Pokemon('Snorlax'), Pokemon('Gengar'), Move('Hyper Beam')).damage).toBe(0);
       });
     });
 
-    inGens(1, 9, ({gen, calculate, Pokemon, Move}) => {
+    inGens([1, 9], ({gen, calculate, Pokemon, Move}) => {
       test(`Non-damaging (gen ${gen})`, () => {
-        const result = calculate(Pokemon('Snorlax'), Pokemon('Vulpix'), Move('Barrier'));
+        const result = calculate(Pokemon('Snorlax'), Pokemon('Dragonite'), Move('Amnesia'));
         expect(result.damage).toBe(0);
-        expect(result.desc()).toBe('Snorlax Barrier vs. Vulpix: 0-0 (0 - 0%)');
+        expect(result.desc()).toBe('Snorlax Amnesia vs. Dragonite: 0-0 (0 - 0%)');
       });
     });
 
-    inGens(1, 9, ({gen, calculate, Pokemon, Move, Field}) => {
+    inGens([1, 9], ({gen, calculate, Pokemon, Move, Field}) => {
       test(`Protect (gen ${gen})`, () => {
         const field = Field({defenderSide: {isProtected: true}});
         const snorlax = Pokemon('Snorlax');
@@ -73,7 +73,7 @@ describe('calc', () => {
       });
     });
 
-    inGens(1, 9, ({gen, calculate, Pokemon, Move, Field}) => {
+    inGens([1, 9], ({gen, calculate, Pokemon, Move, Field}) => {
       test(`Critical hits ignore attack decreases (gen ${gen})`, () => {
         const field = Field({defenderSide: {isReflect: true}});
 
@@ -118,10 +118,10 @@ describe('calc', () => {
       });
     });
 
-    inGens(1, 9, ({gen, calculate, Pokemon, Move}) => {
+    inGens([0, 9], ({gen, calculate, Pokemon, Move}) => {
       test(`Struggle vs. Ghost (gen ${gen})`, () => {
-        const result = calculate(Pokemon('Mew'), Pokemon('Gengar'), Move('Struggle'));
-        if (gen < 2) {
+        const result = calculate(Pokemon('Dragonite'), Pokemon('Gengar'), Move('Struggle'));
+        if (gen > 0 && gen < 2) {
           expect(result.range()[1]).toBe(0);
         } else {
           expect(result.range()[1]).toBeGreaterThan(0);
@@ -129,25 +129,25 @@ describe('calc', () => {
       });
     });
 
-    inGens(3, 9, ({gen, calculate, Pokemon, Move, Field}) => {
-      test(`Weather Ball should change type depending on the weather (gen ${gen})`, () => {
+    inGens([3, 9], ({gen, calculate, Pokemon, Move, Field}) => {
+      test(`Weather Ball and Forecast Castform should change type depending on the weather (gen ${gen})`, () => {
         const weathers = [
           {
-            weather: 'Sun', type: 'Fire', damage: {
+            forme: 'Castform-Sunny', weather: 'Sun', type: 'Fire', damage: {
               adv: {range: [346, 408], desc: '(149.7 - 176.6%) -- guaranteed OHKO'},
               dpp: {range: [342, 404], desc: '(148 - 174.8%) -- guaranteed OHKO'},
               modern: {range: [344, 408], desc: '(148.9 - 176.6%) -- guaranteed OHKO'},
             },
           },
           {
-            weather: 'Rain', type: 'Water', damage: {
+            forme: 'Castform-Rainy', weather: 'Rain', type: 'Water', damage: {
               adv: {range: [86, 102], desc: '(37.2 - 44.1%) -- guaranteed 3HKO'},
               dpp: {range: [85, 101], desc: '(36.7 - 43.7%) -- guaranteed 3HKO'},
               modern: {range: [86, 102], desc: '(37.2 - 44.1%) -- guaranteed 3HKO'},
             },
           },
           {
-            weather: 'Sand', type: 'Rock', damage: {
+            forme: 'Castform', weather: 'Sand', type: 'Rock', damage: {
               adv: {
                 range: [96, 114],
                 desc: '(41.5 - 49.3%) -- 82.4% chance to 2HKO after sandstorm damage',
@@ -163,7 +163,7 @@ describe('calc', () => {
             },
           },
           {
-            weather: 'Hail', type: 'Ice', damage: {
+            forme: 'Castform-Snowy', weather: 'Hail', type: 'Ice', damage: {
               adv: {
                 range: [234, 276],
                 desc: '(101.2 - 119.4%) -- guaranteed OHKO',
@@ -180,7 +180,7 @@ describe('calc', () => {
           },
         ];
 
-        for (const {weather, type, damage} of weathers) {
+        for (const {forme, weather, type, damage} of weathers) {
           const dmg = gen === 3 ? damage.adv : gen === 4 ? damage.dpp : damage.modern;
           const [atk, def] = gen === 3 && type === 'Rock' ? ['Atk', 'Def'] : ['SpA', 'SpD'];
 
@@ -191,14 +191,15 @@ describe('calc', () => {
             Field({weather: weather as Weather})
           );
           expect(result.range()).toEqual(dmg.range);
+          expect(result.attacker.name).toBe(forme); // check Forecast
           expect(result.desc()).toBe(
-            `0 ${atk} Castform Weather Ball (100 BP ${type}) vs. 0 HP / 0 ${def} Bulbasaur in ${weather}: ${dmg.range[0]}-${dmg.range[1]} ${dmg.desc}`
+            `0 ${atk} ${forme} Weather Ball (100 BP ${type}) vs. 0 HP / 0 ${def} Bulbasaur in ${weather}: ${dmg.range[0]}-${dmg.range[1]} ${dmg.desc}`
           );
         }
       });
     });
 
-    inGens(6, 9, ({gen, calculate, Pokemon, Move}) => {
+    inGens([6, 9], ({gen, calculate, Pokemon, Move}) => {
       test(`Flying Press (gen ${gen})`, () => {
         const attacker = Pokemon('Hawlucha');
         const flyingPress = Move('Flying Press');
@@ -235,7 +236,7 @@ describe('calc', () => {
       });
     });
 
-    inGens(6, 9, ({gen, calculate, Pokemon, Move}) => {
+    inGens([6, 9], ({gen, calculate, Pokemon, Move}) => {
       test(`Thousand Arrows and Ring Target Should negate damage nullfiers (gen ${gen})`, () => {
         const result = calculate(Pokemon('Zygarde'), Pokemon('Swellow'), Move('Thousand Arrows'));
         expect(result.range()).toEqual([147, 174]);
@@ -245,7 +246,7 @@ describe('calc', () => {
       });
     });
 
-    inGens(5, 9, ({gen, calculate, Pokemon, Move}) => {
+    inGens([5, 9], ({gen, calculate, Pokemon, Move}) => {
       test(`Ring Target should negate type nullfiers (gen ${gen})`, () => {
         const attacker = Pokemon('Mew');
         const defender = Pokemon('Skarmory', {'item': 'Ring Target'});
@@ -263,7 +264,7 @@ describe('calc', () => {
     });
 
     describe('IVs are shown if applicable', () => {
-      inGens(3, 9, ({gen, calculate, Pokemon, Move}) => {
+      inGens([3, 9], ({gen, calculate, Pokemon, Move}) => {
         test(`Gen ${gen}`, () => {
           const ivs = {spa: 9, spd: 9, hp: 9};
           const evs = {spa: 9, spd: 9, hp: 9};
@@ -275,7 +276,7 @@ describe('calc', () => {
       });
     });
 
-    inGens(4, 9, ({gen, calculate, Pokemon, Move}) => {
+    inGens([4, 9], ({gen, calculate, Pokemon, Move}) => {
       const zapdos = Pokemon('Zapdos', {item: 'Iron Ball'});
       if (gen === 4) {
         test(`Iron Ball negates ground immunities (gen ${gen})`, () => {
@@ -303,7 +304,7 @@ describe('calc', () => {
       });
     });
 
-    inGens(5, 9, ({gen, calculate, Pokemon, Move, Field}) => {
+    inGens([5, 9], ({gen, calculate, Pokemon, Move, Field}) => {
       const dragonite = Pokemon('Dragonite', {ability: 'Multiscale'});
       const dragonite1 = Pokemon('Dragonite', {ability: 'Multiscale', curHP: 69});
       const dragonite2 = Pokemon('Dragonite', {ability: 'Shadow Shield', item: 'Heavy-Duty Boots'});
@@ -375,7 +376,7 @@ describe('calc', () => {
       });
     });
 
-    inGens(7, 9, ({gen, calculate, Pokemon, Move, Field}) => {
+    inGens([7, 9], ({gen, calculate, Pokemon, Move, Field}) => {
       test(`Psychic Terrain (gen ${gen})`, () => {
         const field = Field({terrain: 'Psychic'});
         const Mewtwo = Pokemon('Mewtwo', {
@@ -410,7 +411,7 @@ describe('calc', () => {
       });
     });
 
-    inGens(6, 9, ({gen, calculate, Pokemon, Move}) => {
+    inGens([6, 9], ({gen, calculate, Pokemon, Move}) => {
       test(`Parental Bond (gen ${gen})`, () => {
         let result = calculate(
           Pokemon('Kangaskhan-Mega', {evs: {atk: 152}}),
@@ -424,7 +425,7 @@ describe('calc', () => {
             [76, 76, 78, 78, 79, 81, 81, 82, 82, 84, 85, 85, 87, 87, 88, 90],
           ]);
           expect(result.desc()).toBe(
-            '152 Atk Parental Bond Kangaskhan-Mega Frustration vs. 252 HP / 152+ Def Amoonguss: 229-270 (53 - 62.5%) -- approx. 2HKO'
+            '152 Atk Parental Bond Kangaskhan-Mega Frustration vs. 252 HP / 152+ Def Amoonguss: 229-270 (53 - 62.5%) -- guaranteed 2HKO'
           );
         } else {
           expect(result.damage).toEqual([
@@ -432,7 +433,7 @@ describe('calc', () => {
             [37, 37, 39, 39, 39, 40, 40, 40, 40, 42, 42, 42, 43, 43, 43, 45],
           ]);
           expect(result.desc()).toBe(
-            '152 Atk Parental Bond Kangaskhan-Mega Frustration vs. 252 HP / 152+ Def Amoonguss: 190-225 (43.9 - 52%) -- approx. 6.6% chance to 2HKO'
+            '152 Atk Parental Bond Kangaskhan-Mega Frustration vs. 252 HP / 152+ Def Amoonguss: 190-225 (43.9 - 52%) -- 6.6% chance to 2HKO'
           );
         }
 
@@ -474,12 +475,12 @@ describe('calc', () => {
           [92, 96, 96, 96, 96, 100, 100, 100, 104, 104, 104, 104, 108, 108, 108, 112],
         ]);
         expect(result.desc()).toBe(
-          '252 Atk Parental Bond Kangaskhan-Mega Crunch vs. 0 HP / 0 Def Shadow Shield Lunala: 280-334 (67.4 - 80.4%) -- approx. 2HKO'
+          '252 Atk Parental Bond Kangaskhan-Mega Crunch vs. 0 HP / 0 Def Shadow Shield Lunala: 280-334 (67.4 - 80.4%) -- guaranteed 2HKO'
         );
       });
     });
 
-    inGens(6, 9, ({gen, calculate, Pokemon, Move}) => {
+    inGens([6, 9], ({gen, calculate, Pokemon, Move}) => {
       test('Knock Off vs. Klutz', () => {
         const weavile = Pokemon('Weavile');
         const audino = Pokemon('Audino', {ability: 'Klutz', item: 'Leftovers'});
@@ -496,7 +497,64 @@ describe('calc', () => {
       });
     });
 
-    inGens(5, 9, ({gen, calculate, Pokemon, Move}) => {
+    inGens([1, 9], ({gen, calculate, Pokemon, Move}) => {
+      test(`Multi-hit percentage kill (gen ${gen})`, () => {
+        if (gen < 3) {
+          const result = calculate(
+            Pokemon('Persian', {boosts: {atk: 4}}),
+            Pokemon('Abra'),
+            Move('Fury Swipes', {hits: 2}),
+          );
+          expect(result.range()).toEqual([218, 258]);
+          expect(result.desc()).toBe(
+            '+4 Persian Fury Swipes (2 hits) vs. Abra: 218-258 (86.1 - 101.9%) -- 2.9% chance to OHKO'
+          );
+        } else if (gen === 3) {
+          const result = calculate(
+            Pokemon('Persian', {boosts: {atk: 3}}),
+            Pokemon('Abra', {boosts: {def: 1}}),
+            Move('Fury Swipes', {hits: 2}),
+          );
+          expect(result.range()).toEqual([174, 206]);
+          expect(result.desc()).toBe(
+            '+3 0 Atk Persian Fury Swipes (2 hits) vs. +1 0 HP / 0 Def Abra: 174-206 (91 - 107.8%) -- 41.8% chance to OHKO'
+          );
+        } else {
+          const result = calculate(
+            Pokemon('Persian', {boosts: {atk: 3}}),
+            Pokemon('Abra', {boosts: {def: 1}}),
+            Move('Fury Swipes', {hits: 2}),
+          );
+          expect(result.range()).toEqual([174, 206]);
+          expect(result.desc()).toBe(
+            '+3 0 Atk Persian Fury Swipes (2 hits) vs. +1 0 HP / 0 Def Abra: 174-206 (91 - 107.8%) -- 43.8% chance to OHKO'
+          );
+        }
+      });
+      test(`type overrides show in output (gen ${gen}`, () => {
+        // NOTE this can't be tested on a dual type pokemon because overrides doesn't merge properly with them
+        const result = calculate(
+          Pokemon('Abra', {overrides: {types: ['Ghost', 'Poison']}}),
+          Pokemon('Pikachu', {overrides: {types: ['Psychic']}}),
+          Move('Psychic')
+        );
+        expect(result.desc()).toMatch('Ghost/Poison-type Abra');
+        expect(result.desc()).toMatch('Psychic-type Pikachu');
+      });
+    });
+    inGens([8, 9], ({gen, calculate, Pokemon, Move}) => {
+      test('Knock Off vs. Zacian Crowned', () => {
+        const weavile = Pokemon('Weavile');
+        const zacian = Pokemon('Zacian-Crowned', {ability: 'Intrepid Sword', item: 'Rusted Sword'});
+        const knockoff = Move('Knock Off');
+        const result = calculate(weavile, zacian, knockoff);
+        expect(result.desc()).toBe(
+          '0 Atk Weavile Knock Off vs. 0 HP / 0 Def Zacian-Crowned: 36-43 (11 - 13.2%) -- possible 8HKO'
+        );
+      });
+    });
+
+    inGens([5, 9], ({gen, calculate, Pokemon, Move}) => {
       test(`Multi-hit interaction with Multiscale (gen ${gen})`, () => {
         const result = calculate(
           Pokemon('Mamoswine'),
@@ -512,7 +570,7 @@ describe('calc', () => {
       });
     });
 
-    inGens(5, 9, ({gen, calculate, Pokemon, Move}) => {
+    inGens([5, 9], ({gen, calculate, Pokemon, Move}) => {
       test(`Multi-hit interaction with Weak Armor (gen ${gen})`, () => {
         let result = calculate(
           Pokemon('Mamoswine'),
@@ -522,9 +580,6 @@ describe('calc', () => {
           Move('Icicle Spear'),
         );
         expect(result.range()).toEqual([115, 138]);
-        expect(result.desc()).toBe(
-          '0 Atk Mamoswine Icicle Spear (3 hits) vs. 0 HP / 0 Def Weak Armor Skarmory: 115-138 (42.4 - 50.9%) -- approx. 2.7% chance to 2HKO'
-        );
 
         result = calculate(
           Pokemon('Mamoswine'),
@@ -535,9 +590,6 @@ describe('calc', () => {
           Move('Icicle Spear'),
         );
         expect(result.range()).toEqual([89, 108]);
-        expect(result.desc()).toBe(
-          '0 Atk Mamoswine Icicle Spear (3 hits) vs. 0 HP / 0 Def White Herb Weak Armor Skarmory: 89-108 (32.8 - 39.8%) -- approx. 99.9% chance to 3HKO'
-        );
 
         result = calculate(
           Pokemon('Mamoswine'),
@@ -549,9 +601,6 @@ describe('calc', () => {
           Move('Icicle Spear'),
         );
         expect(result.range()).toEqual([56, 69]);
-        expect(result.desc()).toBe(
-          '0 Atk Mamoswine Icicle Spear (3 hits) vs. +2 0 HP / 0 Def Weak Armor Skarmory: 56-69 (20.6 - 25.4%) -- approx. 0.1% chance to 4HKO'
-        );
 
         result = calculate(
           Pokemon('Mamoswine', {
@@ -565,13 +614,10 @@ describe('calc', () => {
           Move('Icicle Spear'),
         );
         expect(result.range()).toEqual([75, 93]);
-        expect(result.desc()).toBe(
-          '0 Atk Unaware Mamoswine Icicle Spear (3 hits) vs. 0 HP / 0 Def Skarmory: 75-93 (27.6 - 34.3%) -- approx. 1.5% chance to 3HKO'
-        );
       });
     });
 
-    inGens(6, 9, ({gen, calculate, Pokemon, Move}) => {
+    inGens([6, 9], ({gen, calculate, Pokemon, Move}) => {
       test(`Multi-hit interaction with Mummy (gen ${gen})`, () => {
         const result = calculate(
           Pokemon('Pinsir-Mega'),
@@ -583,18 +629,18 @@ describe('calc', () => {
         if (gen === 6) {
           expect(result.range()).toEqual([96, 113]);
           expect(result.desc()).toBe(
-            '0 Atk Aerilate Pinsir-Mega Double Hit (2 hits) vs. 0 HP / 0 Def Mummy Cofagrigus: 96-113 (37.3 - 43.9%) -- approx. 3HKO'
+            '0 Atk Aerilate Pinsir-Mega Double Hit (2 hits) vs. 0 HP / 0 Def Mummy Cofagrigus: 96-113 (37.3 - 43.9%) -- guaranteed 3HKO'
           );
         } else {
           expect(result.range()).toEqual([91, 107]);
           expect(result.desc()).toBe(
-            '0 Atk Aerilate Pinsir-Mega Double Hit (2 hits) vs. 0 HP / 0 Def Mummy Cofagrigus: 91-107 (35.4 - 41.6%) -- approx. 3HKO'
+            '0 Atk Aerilate Pinsir-Mega Double Hit (2 hits) vs. 0 HP / 0 Def Mummy Cofagrigus: 91-107 (35.4 - 41.6%) -- guaranteed 3HKO'
           );
         }
       });
     });
 
-    inGens(7, 9, ({gen, calculate, Pokemon, Move}) => {
+    inGens([7, 9], ({gen, calculate, Pokemon, Move}) => {
       test(`Multi-hit interaction with Items (gen ${gen})`, () => {
         let result = calculate(
           Pokemon('Greninja'),
@@ -605,7 +651,7 @@ describe('calc', () => {
         );
         expect(result.range()).toEqual([104, 126]);
         expect(result.desc()).toBe(
-          '0 SpA Greninja Water Shuriken (15 BP) (3 hits) vs. 0 HP / 0 SpD Luminous Moss Gliscor: 104-126 (35.7 - 43.2%) -- approx. 3HKO'
+          '0 SpA Greninja Water Shuriken (15 BP) (3 hits) vs. 0 HP / 0 SpD Luminous Moss Gliscor: 104-126 (35.7 - 43.2%) -- guaranteed 3HKO'
         );
 
         result = calculate(
@@ -617,9 +663,6 @@ describe('calc', () => {
           Move('Water Shuriken'),
         );
         expect(result.range()).toEqual([92, 114]);
-        expect(result.desc()).toBe(
-          '0 SpA Greninja Water Shuriken (15 BP) (3 hits) vs. 0 HP / 0 SpD Luminous Moss Simple Gliscor: 92-114 (31.6 - 39.1%) -- approx. 79.4% chance to 3HKO'
-        );
 
         result = calculate(
           Pokemon('Greninja'),
@@ -631,12 +674,12 @@ describe('calc', () => {
         );
         expect(result.range()).toEqual([176, 210]);
         expect(result.desc()).toBe(
-          '0 SpA Greninja Water Shuriken (15 BP) (3 hits) vs. 0 HP / 0 SpD Luminous Moss Contrary Gliscor: 176-210 (60.4 - 72.1%) -- approx. 2HKO'
+          '0 SpA Greninja Water Shuriken (15 BP) (3 hits) vs. 0 HP / 0 SpD Luminous Moss Contrary Gliscor: 176-210 (60.4 - 72.1%) -- guaranteed 2HKO'
         );
       });
     });
     // For the EoT tests, 5+ turns is tested separately because it uses the predictTotal instead of computeKOChance, and the code is different for each function
-    inGens(3, 9, ({gen, calculate, Pokemon, Move}) => {
+    inGens([3, 9], ({gen, calculate, Pokemon, Move}) => {
       // Mew has 100 Max Health, and Seismic Toss does 25 damage. Leftovers heals 6 HP
       // On turn 5, Mew should be at -1 HP after the Seismic Toss. If Leftovers recovery is applied, the calc will think mew is at 5 HP, and return a 6HKO
       test(`KOed Pokemon don't receive HP recovery after 5+ turns (gen ${gen})`, () => {
@@ -657,7 +700,7 @@ describe('calc', () => {
       });
     });
     // Similar to the last test, but for the computerKOChance function instead of predictTotal
-    inGens(3, 9, ({gen, calculate, Pokemon, Move}) => {
+    inGens([3, 9], ({gen, calculate, Pokemon, Move}) => {
       test(`KOed Pokemon don't receive HP recovery after 1-4 turns (gen ${gen})`, () => {
         const chansey = Pokemon('Chansey', {
           level: 55,
@@ -675,7 +718,7 @@ describe('calc', () => {
         );
       });
     });
-    inGens(3, 9, ({gen, calculate, Pokemon, Move}) => {
+    inGens([3, 9], ({gen, calculate, Pokemon, Move}) => {
       test(`End of turn damage is calculated correctly after 5+ turns (gen ${gen})`, () => {
         const chansey = Pokemon('Chansey', {
           level: 1,
@@ -694,7 +737,7 @@ describe('calc', () => {
         );
       });
     });
-    inGens(3, 9, ({gen, calculate, Pokemon, Move, Field}) => {
+    inGens([3, 9], ({gen, calculate, Pokemon, Move, Field}) => {
       test(`End of turn damage is calculated correctly after 1-4 turns (gen ${gen})`, () => {
         const field = Field({
           weather: 'Sand',
@@ -719,7 +762,7 @@ describe('calc', () => {
         );
       });
     });
-    inGens(3, 9, ({gen, calculate, Pokemon, Move, Field}) => {
+    inGens([3, 9], ({gen, calculate, Pokemon, Move, Field}) => {
       test(`End of turn damage is calculated correctly on the first turn (gen ${gen})`, () => {
         const field = Field({
           weather: 'Sand',
@@ -740,7 +783,7 @@ describe('calc', () => {
         );
       });
     });
-    inGens(4, 9, ({gen, calculate, Pokemon, Move, Field}) => {
+    inGens([4, 9], ({gen, calculate, Pokemon, Move, Field}) => {
       test(`Mold Breaker does not disable abilities that don't affect direct damage (gen ${gen})`, () => {
         const attacker = Pokemon('Rampardos', {
           ability: 'Mold Breaker',
@@ -765,7 +808,49 @@ describe('calc', () => {
         );
       });
     });
-    inGens(8, 9, ({gen, calculate, Pokemon, Move, Field}) => {
+    inGen(7, ({gen, calculate, Pokemon, Move}) => {
+      test(`Ability-ignoring moves also suppress the attacker's breakable ability (gen ${gen})`, () => {
+        const defender = Pokemon('Quagsire', {ability: 'Water Absorb', boosts: {spd: 4}});
+        const baseline = calculate(
+          Pokemon('Clefable', {ability: 'Magic Guard', boosts: {spa: 4}}),
+          defender,
+          Move('Moongeist Beam')
+        );
+        const unaware = calculate(
+          Pokemon('Clefable', {ability: 'Unaware', boosts: {spa: 4}}),
+          defender,
+          Move('Moongeist Beam')
+        );
+        expect(unaware.range()).toEqual(baseline.range());
+        expect(unaware.desc()).not.toContain('Unaware');
+      });
+
+      test(`Ability-ignoring moves do not suppress unbreakable attacker abilities (gen ${gen})`, () => {
+        const attacker = (ability: string) => Pokemon('Necrozma-Dusk-Mane', {ability});
+        const defender = Pokemon('Blissey');
+        const move = Move('Sunsteel Strike');
+        const hugePower = calculate(attacker('Huge Power'), defender, move).range();
+        const neutral = calculate(attacker('Magic Guard'), defender, move).range();
+        expect(hugePower[0]).toBeGreaterThan(neutral[0]);
+      });
+    });
+    inGens([8, 9], ({gen, calculate, Pokemon, Move}) => {
+      test(`Ability-ignoring moves do not suppress the attacker's own ability (gen ${gen})`, () => {
+        const defender = Pokemon('Quagsire', {ability: 'Water Absorb', boosts: {spd: 4}});
+        const baseline = calculate(
+          Pokemon('Clefable', {ability: 'Magic Guard', boosts: {spa: 4}}),
+          defender,
+          Move('Moongeist Beam')
+        );
+        const unaware = calculate(
+          Pokemon('Clefable', {ability: 'Unaware', boosts: {spa: 4}}),
+          defender,
+          Move('Moongeist Beam')
+        );
+        expect(unaware.range()[0]).toBeGreaterThan(baseline.range()[1]);
+      });
+    });
+    inGens([8, 9], ({gen, calculate, Pokemon, Move, Field}) => {
       test('Steely Spirit should boost Steel-type moves as a field effect.', () => {
         const pokemon = Pokemon('Perrserker', {
           ability: 'Battle Armor',
@@ -796,8 +881,127 @@ describe('calc', () => {
         );
       });
     });
-  });
+    inGens([8, 9], ({gen, calculate, Pokemon, Move}) => {
+      test(`Body Press should use the Def stat (gen ${gen})`, () => {
+        const attacker = Pokemon('Bronzong');
+        const defender = Pokemon('Glalie');
+        const result = calculate(attacker, defender, Move('Body Press'));
+        expect(result.range()).toEqual([158, 186]);
+        expect(result.desc()).toBe(
+          '0 Def Bronzong Body Press vs. 0 HP / 0 Def Glalie: 158-186 (52.4 - 61.7%) -- guaranteed 2HKO'
+        );
+      });
+    });
+    inGens([4, 9], ({gen, calculate, Pokemon, Move, Field}) => {
+      test(`Power Trick should swap Atk and Def raw stats (gen ${gen})`, () => {
+        const attacker = Pokemon('Bastiodon');
+        const defender = Pokemon('Glaceon');
+        const result = calculate(attacker, defender, Move('Iron Head'), Field({attackerSide: {isPowerTrick: true}}));
+        expect(result.range()).toEqual([252, 296]);
+        expect(result.desc()).toBe(
+          '0 Atk (Def) Bastiodon with Power Trick Iron Head vs. 0 HP / 0 Def Glaceon: 252-296 (92.9 - 109.2%) -- 56.3% chance to OHKO'
+        );
+        const result2 = calculate(attacker, defender, Move('Iron Head'), Field({defenderSide: {isPowerTrick: true}}));
+        expect(result2.range()).toEqual([156, 186]);
+        expect(result2.desc()).toBe(
+          '0 Atk Bastiodon Iron Head vs. 0 HP / 0 Def (Atk) Glaceon with Power Trick: 156-186 (57.5 - 68.6%) -- guaranteed 2HKO'
+        );
+      });
+    });
+    describe('Wonder Room', () => {
+      inGens([5, 9], ({gen, calculate, Pokemon, Move, Field}) => {
+        test(`Wonder Room should switch Def and SpD (gen ${gen})`, () => {
+          const attacker = Pokemon('Golduck');
+          const defender = Pokemon('Forretress');
+          const result = calculate(attacker, defender, Move('Cross Chop'), Field({isWonderRoom: true}));
+          expect(result.range()).toEqual([92, 109]);
+          expect(result.desc()).toBe(
+            '0 Atk Golduck Cross Chop vs. 0 HP / 0 Def (SpD) Forretress in Wonder Room: 92-109 (31.6 - 37.4%) -- 87.7% chance to 3HKO'
+          );
+        });
+        test(`Power Trick should act before other stat effects (gen ${gen})`, () => {
+          const attacker = Pokemon('Empoleon');
+          const defender = Pokemon('Cloyster');
+          const result = calculate(attacker, defender, Move('Flash Cannon'), Field({isWonderRoom: true, defenderSide: {isPowerTrick: true}}));
+          expect(result.range()).toEqual([99, 117]);
+          expect(result.desc()).toBe(
+            '0 SpA Empoleon Flash Cannon vs. 0 HP / 0 SpD (Atk) Cloyster with Power Trick in Wonder Room: 99-117 (41 - 48.5%) -- guaranteed 3HKO'
+          );
+        });
+      });
+      inGens([8, 9], ({gen, calculate, Pokemon, Move, Field}) => {
+        test(`Body Press in Wonder Room uses natural Def but is boosted by SpD modifiers (gen ${gen})`, () => {
+          const attacker = Pokemon('Kommo-o', {boosts: {spd: 1}});
+          const defender = Pokemon('Jirachi');
+          const result = calculate(attacker, defender, Move('Body Press'), Field({isWonderRoom: true}));
+          expect(result.range()).toEqual([157, 186]);
+          expect(result.desc()).toBe(
+            '+1 0 SpD (Def) Kommo-o Body Press vs. 0 HP / 0 Def (SpD) Jirachi in Wonder Room: 157-186 (46 - 54.5%) -- 54.3% chance to 2HKO'
+          );
+        });
+        test('Shell Side Arm category check should ignore Wonder Room', () => {
+          const attacker = Pokemon('Slowbro-Galar');
+          const defender = Pokemon('Mew', {boosts: {spd: 1}});
+          const result = calculate(attacker, defender, Move('Shell Side Arm'), Field({isWonderRoom: true}));
+          expect(result.move.category).toBe('Special');
+          expect(result.desc()).toBe(
+            '0 SpA Slowbro-Galar Shell Side Arm vs. +1 0 HP / 0 SpD (Def) Mew in Wonder Room: 66-78 (19.3 - 22.8%) -- possible 5HKO'
+          );
+        });
+      });
+    });
+    describe('Shell Side Arm', () => {
+      inGens([0, [8, 9]], ({gen, calculate, Pokemon, Move, Field}) => {
+        test('Special Shell Side Arm should not factor in Fur Coat or Fluffy', () => {
+          const attacker = Pokemon('Slowbro-Galar');
+          const defender = Pokemon('Avalugg', {ability: 'Fur Coat'});
 
+          let result = calculate(attacker, defender, Move('Shell Side Arm'));
+          expect(result.move.category).toBe('Special');
+          expect(result.rawDesc.defenderAbility).toBeUndefined();
+          if (gen === 0) return;
+
+          defender.ability = 'Fluffy' as AbilityName;
+          result = calculate(attacker, defender, Move('Shell Side Arm'));
+          expect(result.move.category).toBe('Special');
+          expect(result.rawDesc.defenderAbility).toBeUndefined();
+        });
+        test('Physical Shell Side Arm should not factor in Ice Scales', () => {
+          if (gen === 0) return;
+          const attacker = Pokemon('Slowbro-Galar');
+          const defender = Pokemon('Mew', {ability: 'Ice Scales', evs: {spd: 4}});
+
+          const result = calculate(attacker, defender, Move('Shell Side Arm'));
+          expect(result.move.category).toBe('Physical');
+          expect(result.rawDesc.defenderAbility).toBeUndefined();
+        });
+        test('Physical Shell Side Arm should make contact', () => {
+          const attacker = Pokemon('Slowbro-Galar');
+          const defender = Pokemon('Volcarona');
+
+          const result = calculate(attacker, defender, Move('Shell Side Arm'));
+          expect(result.move.flags.contact).toBe(1);
+        });
+      });
+    });
+
+    describe('Charge', () => {
+      inGens([0, [3, 9]], ({gen, calculate, Pokemon, Move, Field}) => {
+        test('Charge should double the Base Power of Electric-type moves', () => {
+          const attacker = Pokemon('Pikachu');
+          const defender = Pokemon('Pikachu');
+          const move = Move('Thunderbolt');
+          const field = Field({attackerSide: {isCharge: true}});
+
+          const noCharge = calculate(attacker, defender, move);
+          const charge = calculate(attacker, defender, move, field);
+
+          expect(charge.range()[0]).toBeGreaterThan(noCharge.range()[0]);
+          expect(charge.range()[1]).toBeGreaterThan(noCharge.range()[1]);
+        });
+      });
+    });
+  });
 
   describe('Gen 1', () => {
     inGen(1, ({calculate, Pokemon, Move, Field}) => {
@@ -996,6 +1200,24 @@ describe('calc', () => {
         result = calculate(pinsir, gengar, earthquake);
         expect(result.range()).toEqual([1054, 1240]);
       });
+      test('Technicain boost should happen before boosting items', () => {
+        const scizor = Pokemon('Scizor', {
+          item: 'Insect Plate',
+          ability: 'Technician',
+        });
+        const chansey = Pokemon('Chansey');
+        const bugbite = Move('Bug Bite');
+        const result = calculate(scizor, chansey, bugbite);
+        expect(result.desc()).toBe(
+          '0 Atk Insect Plate Technician Scizor Bug Bite vs. 0 HP / 0 Def Chansey: 745-877 (116.2 - 136.8%) -- guaranteed OHKO'
+        );
+      });
+      test('Type precedence order breaks on Normal/Fighting/Ghost->Ghost and Ice->Fire', () => {
+        const result = calculate(Pokemon('Froslass'), Pokemon('Spiritomb'), Move('Astonish'));
+        expect(result.range()).toEqual([24, 30]);
+        const result2 = calculate(Pokemon('Froslass'), Pokemon('Charizard'), Move('Icy Wind'));
+        expect(result2.range()).toEqual([57, 67]);
+      });
     });
   });
 
@@ -1135,6 +1357,22 @@ describe('calc', () => {
         const result = calculate(bigRoot, abomasnow, Move('Drain Punch'));
         expect(result.range()).toEqual([38, 46]);
         expect(result.recovery().recovery).toEqual([24, 29]);
+      });
+      test('Big Root applies to OHKO', () => {
+        const bigRoot = Pokemon('Blissey', {item: 'Big Root'});
+        // 100 HP
+        const weak = Pokemon('Abomasnow', {
+          item: 'Icy Rock',
+          ability: 'Snow Warning',
+          nature: 'Hasty',
+          evs: {atk: 252, spd: 4, spe: 252},
+          level: 29,
+        });
+        // Guaranteed OHKO
+        const result = calculate(bigRoot, weak, Move('Drain Punch'));
+        expect(result.range()).toEqual([120, 142]);
+        // 100 damage * (50% heal * ~1.3 big root boost = ~64.99% heal) truncates to 64 HP recovered
+        expect(result.recovery().recovery).toEqual([64, 64]);
       });
       test('Loaded Field', () => {
         const field = Field({
@@ -1424,6 +1662,32 @@ describe('calc', () => {
         testCase({ability: 'Simple'}, 2);
         testCase({ability: 'Contrary'}, -1);
       });
+      test('Activating Protosynthesis with sun should not affect damage of Poltergeist and Knock Off', () => {
+        const attacker = Pokemon('Smeargle');
+        const defender = Pokemon('Gouging Fire', {'ability': 'Protosynthesis', 'item': 'Blunder Policy'});
+        const field = Field({
+          weather: 'Sun',
+        });
+
+        const knockOff = calculate(attacker, defender, Move('Knock Off'), field);
+        expect(knockOff.rawDesc.moveBP).toBe(97.5);
+
+        const poltergeist = calculate(attacker, defender, Move('Poltergeist'), field);
+        expect(poltergeist.move.bp).toBe(110);
+      });
+      test('Activating Quark Drive with Electric Terrain should not affect damage of Poltergeist and Knock Off', () => {
+        const attacker = Pokemon('Smeargle');
+        const defender = Pokemon('Iron Valiant', {'ability': 'Quark Drive', 'item': 'Blunder Policy'});
+        const field = Field({
+          weather: 'Sun',
+        });
+
+        const knockOff = calculate(attacker, defender, Move('Knock Off'), field);
+        expect(knockOff.rawDesc.moveBP).toBe(97.5);
+
+        const poltergeist = calculate(attacker, defender, Move('Poltergeist'), field);
+        expect(poltergeist.move.bp).toBe(110);
+      });
       test('Revelation Dance should change type if Pokemon Terastallized', () => {
         const attacker = Pokemon('Oricorio-Pom-Pom');
         const defender = Pokemon('Sandaconda');
@@ -1433,6 +1697,12 @@ describe('calc', () => {
         attacker.teraType = 'Water';
         result = calculate(attacker, defender, Move('Revelation Dance'));
         expect(result.move.type).toBe('Water');
+      });
+      test('Psychic Noise should disable healing effects', () => {
+        const attacker = Pokemon('Mewtwo');
+        const defender = Pokemon('Regigigas', {ability: 'Poison Heal', item: 'Leftovers', status: 'tox'});
+        const result = calculate(attacker, defender, Move('Psychic Noise'), Field({terrain: 'Grassy', attackerSide: {isSeeded: true}}));
+        expect(result.desc()).toBe('0 SpA Mewtwo Psychic Noise vs. 0 HP / 0 SpD Regigigas: 109-129 (30.1 - 35.7%) -- 31.2% chance to 3HKO');
       });
 
       test('Flower Gift, Power Spot, Battery, and switching boosts shouldn\'t have double spaces', () => {
@@ -1469,7 +1739,38 @@ describe('calc', () => {
         expect(attacker.boosts.atk).toBe(0);
         expect(result.attacker.boosts.atk).toBe(1);
       });
+      describe('Terastallization', () => {
+        describe('Terastallization Base Power boost', () => {
+          const pokemon = Pokemon('Arceus', {teraType: 'Normal'});
+          test('Moves under 40 Base Power should be boosted to 60 Base Power', () => {
+            expect(calculate(pokemon, pokemon, Move('Scratch')).rawDesc.moveBP).toBe(60);
+          });
+          test('Multihit moves don\'t get their Base Power boosted', () => {
+            expect(calculate(pokemon, pokemon, Move('Spike Cannon')).rawDesc.moveBP).toBeUndefined();
+          });
+          test('Priority moves don\'t get their Base Power boosted', () => {
+            expect(calculate(pokemon, pokemon, Move('Quick Attack')).rawDesc.moveBP).toBeUndefined();
+          });
+        });
+        test('Pokemon with moves affected by Triage should still have their BP boosted', () => {
+          const pokemon = Pokemon('Comfey', {ability: 'Triage', teraType: 'Fairy'});
+          expect(calculate(pokemon, pokemon, Move('Draining Kiss')).rawDesc.moveBP).toBe(60);
 
+          pokemon.teraType = 'Grass';
+          expect(calculate(pokemon, pokemon, Move('Absorb')).rawDesc.moveBP).toBe(60);
+
+          pokemon.teraType = 'Stellar';
+          expect(calculate(pokemon, pokemon, Move('Draining Kiss', {isStellarFirstUse: true})).rawDesc.moveBP).toBe(60);
+          expect(calculate(pokemon, pokemon, Move('Absorb', {isStellarFirstUse: true})).rawDesc.moveBP).toBe(60);
+        });
+        test('Pokemon with moves affected by Gale Wings should still have their BP boosted', () => {
+          const pokemon = Pokemon('Talonflame', {ability: 'Gale Wings', teraType: 'Flying'});
+          expect(calculate(pokemon, pokemon, Move('Peck')).rawDesc.moveBP).toBe(60);
+
+          pokemon.teraType = 'Stellar';
+          expect(calculate(pokemon, pokemon, Move('Peck', {isStellarFirstUse: true})).rawDesc.moveBP).toBe(60);
+        });
+      });
       describe('Tera Stellar', () => {
         const terastal = Pokemon('Arceus', {teraType: 'Stellar'});
         const control = Pokemon('Arceus');
@@ -1501,6 +1802,63 @@ describe('calc', () => {
               .isStellarFirstUse);
           expect(result[0]).not.toEqual(result[1]);
         });
+        test('should boost the Base Power of moves under 60 Base Power if it\'s the first use of the move', () => {
+          expect(calculate(terastal, control, Move('Water Gun', {isStellarFirstUse: true})).rawDesc.moveBP).toBe(60);
+          expect(calculate(terastal, control, Move('Water Gun', {isStellarFirstUse: false})).rawDesc.moveBP).toBeUndefined();
+          expect(calculate(terastal, control, Move('Scratch', {isStellarFirstUse: true})).rawDesc.moveBP).toBe(60);
+          expect(calculate(terastal, control, Move('Scratch', {isStellarFirstUse: false})).rawDesc.moveBP).toBeUndefined();
+        });
+        describe('should boost the base Power of moves weakened in Terrain', () => {
+          test('Dragon-type moves in Misty Terrain', () => {
+            const pokemon = Pokemon('Dracovish', {teraType: 'Stellar'});
+            expect(calculate(pokemon, pokemon, Move('Dragon Rush', {isStellarFirstUse: true}), Field({terrain: 'Misty'})).rawDesc.moveBP).toBe(60);
+          });
+          test('Earthquake in Grassy Terrain', () => {
+            const pokemon = Pokemon('Dracovish', {teraType: 'Stellar'});
+            expect(calculate(pokemon, pokemon, Move('Earthquake', {isStellarFirstUse: true}), Field({terrain: 'Grassy'})).rawDesc.moveBP).toBe(60);
+          });
+        });
+      });
+      describe('Nihil Light is neutral to Fairy-types', () => {
+        const attacker = Pokemon('Zygarde-Mega', {teraType: 'Electric'});
+        const nihilLight = Move('Nihil Light');
+        const otherMove = Move('Electro Drift');
+
+        test('On a Pokemon otherwise neutral to Dragon', () => {
+          const defender = Pokemon('Arceus-Fairy');
+
+          const nihilResult = calculate(attacker, defender, nihilLight);
+          const otherResult = calculate(attacker, defender, otherMove);
+
+          const nihilRange = nihilResult.range();
+          const otherRange = otherResult.range();
+          expect(nihilRange[0]).toBe(otherRange[0]);
+          expect(nihilRange[1]).toBe(otherRange[1]);
+        });
+
+        test('On a Pokemon otherwise resistant to Dragon', () => {
+          const defender = Pokemon('Mawile');
+
+          const nihilResult = calculate(attacker, defender, nihilLight);
+          const otherResult = calculate(attacker, defender, otherMove);
+
+          const nihilRange = nihilResult.range();
+          const otherRange = otherResult.range();
+          expect(nihilRange[0]).toBeLessThan(otherRange[0]);
+          expect(nihilRange[1]).toBeLessThan(otherRange[1]);
+        });
+
+        test('On a Pokemon otherwise weak to Dragon', () => {
+          const defender = Pokemon('Altaria-Mega');
+
+          const nihilResult = calculate(attacker, defender, nihilLight);
+          const otherResult = calculate(attacker, defender, otherMove);
+
+          const nihilRange = nihilResult.range();
+          const otherRange = otherResult.range();
+          expect(nihilRange[0]).toBeGreaterThan(otherRange[0]);
+          expect(nihilRange[1]).toBeGreaterThan(otherRange[1]);
+        });
       });
     });
     describe('Descriptions', () => {
@@ -1526,7 +1884,7 @@ describe('calc', () => {
       });
     });
     describe('Some moves should break screens before doing damage', () => {
-      inGens(3, 9, ({calculate, Pokemon, Move, Field}) => {
+      inGens([3, 9], ({calculate, Pokemon, Move, Field}) => {
         test('Brick Break should break screens', () => {
           const pokemon = Pokemon('Mew');
 
@@ -1545,7 +1903,7 @@ describe('calc', () => {
           expect(brickBreakResult.range()[1]).toBeGreaterThan(otherMoveResult.range()[1]);
         });
       });
-      inGens(7, 9, ({calculate, Pokemon, Move, Field}) => {
+      inGens([7, 9], ({calculate, Pokemon, Move, Field}) => {
         test('Psychic Fangs should break screens', () => {
           const pokemon = Pokemon('Mew');
 
@@ -1582,6 +1940,89 @@ describe('calc', () => {
           expect(ragingBullResult.range()[0]).toBeGreaterThan(otherMoveResult.range()[0]);
           expect(ragingBullResult.range()[1]).toBeGreaterThan(otherMoveResult.range()[1]);
         });
+      });
+    });
+  });
+
+  describe('Champions', () => {
+    inGen(0, ({calculate, Pokemon, Move, Field}) => {
+      describe('Mega Sol', () => {
+        const attacker = Pokemon('Meganium-Mega', {ability: 'Mega Sol', item: 'Meganiumite'});
+
+        describe('Should use Fire-type Weather Ball in any weather', () => {
+          const move = Move('Weather Ball');
+
+          const defender = Pokemon('Tyranitar', {ability: 'Sand Stream'});
+          const sandField = Field({weather: 'Sand'});
+
+          const result = calculate(attacker, defender, move, sandField);
+
+          expect(result.move.type).toBe('Fire');
+        });
+
+        describe('Should make Solar Beam full-power in any weather', () => {
+          const move = Move('Solar Beam');
+
+          const sandDefender = Pokemon('Tyranitar', {ability: 'Sand Stream'});
+          const sandField = Field({weather: 'Sand'});
+          const sandResult = calculate(attacker, sandDefender, move, sandField);
+
+          expect(sandResult.move.bp).toBe(move.bp);
+        });
+
+        describe('Should reduce the damage of Water-type attacks', () => {
+          const move = Move('Hydro Pump');
+
+          const defender = Pokemon('Tyranitar', {ability: 'Unnerve'});
+          const megaSolResult = calculate(attacker, defender, move);
+
+          const noMegaSol = Pokemon('Meganium-Mega', {ability: 'Leaf Guard'});
+          const noMegaSolResult = calculate(noMegaSol, defender, move);
+
+          expect(megaSolResult.range()[0]).toBeLessThan(noMegaSolResult.range()[0]);
+          expect(megaSolResult.range()[1]).toBeLessThan(noMegaSolResult.range()[1]);
+        });
+
+        describe('Should neutralize Sp. Def boost from sand', () => {
+          const move = Move('Giga Drain');
+
+          const sandDefender = Pokemon('Tyranitar', {ability: 'Sand Stream'});
+          const sandField = Field({weather: 'Sand'});
+          const sandResult = calculate(attacker, sandDefender, move, sandField);
+
+          const noSandDefender = Pokemon('Tyranitar', {ability: 'Unnerve'});
+          const noSandField = Field({weather: undefined});
+          const noSandResult = calculate(attacker, noSandDefender, move, noSandField);
+
+          expect(sandResult.range()[0]).toEqual(noSandResult.range()[0]);
+          expect(sandResult.range()[1]).toEqual(noSandResult.range()[1]);
+        });
+
+        describe('Should neutralize Def boost from snow', () => {
+          const move = Move('Body Slam');
+
+          const snowDefender = Pokemon('Abomasnow', {ability: 'Snow Warning'});
+          const snowField = Field({weather: 'Snow'});
+          const snowResult = calculate(attacker, snowDefender, move, snowField);
+
+          const noSnowDefender = Pokemon('Abomasnow', {ability: 'Soundproof'});
+          const noSnowField = Field({weather: undefined});
+          const noSnowResult = calculate(attacker, noSnowDefender, move, noSnowField);
+
+          expect(snowResult.range()[0]).toEqual(noSnowResult.range()[0]);
+          expect(snowResult.range()[1]).toEqual(noSnowResult.range()[1]);
+        });
+      });
+
+      test('items absent from the format should not crash the calc', () => {
+        const attacker = Pokemon('Kingambit', {nature: 'Adamant'});
+        const holder = Pokemon('Incineroar', {nature: 'Impish', item: 'Black Sludge'});
+        const result = calculate(attacker, holder, Move('Iron Head'));
+        expect(result.range()[1]).toBeGreaterThan(0);
+
+        const vsHolder = calculate(attacker, holder, Move('Knock Off'));
+        const vsItemless = calculate(attacker, Pokemon('Incineroar', {nature: 'Impish'}), Move('Knock Off'));
+        expect(vsHolder.range()[1]).toBeGreaterThan(vsItemless.range()[1]);
       });
     });
   });

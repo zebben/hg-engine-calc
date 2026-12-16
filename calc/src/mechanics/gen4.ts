@@ -2,7 +2,7 @@ import type {Generation, AbilityName} from '../data/interface';
 import {getItemBoostType, getNaturalGift, getFlingPower, getBerryResistType} from '../items';
 import type {RawDesc} from '../desc';
 import type {Field} from '../field';
-import {Move} from '../move';
+import type {Move} from '../move';
 import type {Pokemon} from '../pokemon';
 import {Result} from '../result';
 import {
@@ -15,6 +15,7 @@ import {
   checkItem,
   checkIntimidate,
   checkDownload,
+  checkRawStatChanges,
   checkMultihitBoost,
   countBoosts,
   handleFixedDamageMoves,
@@ -35,6 +36,8 @@ export function calculateDPP(
   checkForecast(defender, field.weather);
   checkItem(attacker);
   checkItem(defender);
+  checkRawStatChanges(attacker, field.attackerSide.isPowerTrick);
+  checkRawStatChanges(defender, field.defenderSide.isPowerTrick);
   checkIntimidate(gen, attacker, defender);
   checkIntimidate(gen, defender, attacker);
   checkDownload(attacker, defender);
@@ -98,7 +101,7 @@ export function calculateDPP(
     desc.moveType = move.type;
   } else if (move.named('Judgment') && attacker.item && attacker.item.includes('Plate')) {
     move.type = getItemBoostType(attacker.item)!;
-  } else if (move.named('Natural Gift') && (attacker.item?.endsWith('Berry') || attacker.item?.endsWith('RageCandyBar'))) {
+  } else if (move.named('Natural Gift') && attacker.item?.endsWith('Berry')) {
     const gift = getNaturalGift(gen, attacker.item)!;
     move.type = gift.t;
     move.bp = gift.p;
@@ -108,9 +111,6 @@ export function calculateDPP(
   } else if (move.named('Brick Break')) {
     field.defenderSide.isReflect = false;
     field.defenderSide.isLightScreen = false;
-  } else if (move.named('Nature Power')) {
-    move = new Move(gen, field.naturePowerTarget ?? "(No Move)");
-    desc.moveName = move.name;
   }
 
   if (attacker.hasAbility('Normalize') && !move.named('Struggle')) {
@@ -120,34 +120,41 @@ export function calculateDPP(
 
   const isGhostRevealed = attacker.hasAbility('Scrappy') || field.defenderSide.isForesight;
 
-  const typeEffectivenessPrecedenceRules = [
-    'Normal',
-    'Fire',
-    'Water',
-    'Electric',
-    'Grass',
-    'Ice',
-    'Fighting',
-    'Poison',
-    'Ground',
-    'Flying',
-    'Psychic',
-    'Bug',
-    'Rock',
-    'Ghost',
-    'Dragon',
-    'Dark',
-    'Steel',
-  ];
+  function getTypePrecedence(type: string) {
+    if (
+      // these four move types generally follow the below order
+      // but shift one defending type to the very end
+      (move.hasType('Ice') && type === 'Fire') ||
+      (move.hasType('Normal', 'Fighting', 'Ghost') && type === 'Ghost')
+    ) {
+      return 17;
+    }
+    return [
+      'Normal',
+      'Fire',
+      'Water',
+      'Electric',
+      'Grass',
+      'Ice',
+      'Fighting',
+      'Poison',
+      'Ground',
+      'Flying',
+      'Psychic',
+      'Bug',
+      'Rock',
+      'Ghost',
+      'Dragon',
+      'Dark',
+      'Steel',
+    ].indexOf(type);
+  }
 
   let firstDefenderType = defender.types[0];
   let secondDefenderType = defender.types[1];
 
   if (secondDefenderType && firstDefenderType !== secondDefenderType) {
-    const firstTypePrecedence = typeEffectivenessPrecedenceRules.indexOf(firstDefenderType);
-    const secondTypePrecedence = typeEffectivenessPrecedenceRules.indexOf(secondDefenderType);
-
-    if (firstTypePrecedence > secondTypePrecedence) {
+    if (getTypePrecedence(firstDefenderType) > getTypePrecedence(secondDefenderType)) {
       [firstDefenderType, secondDefenderType] = [secondDefenderType, firstDefenderType];
     }
   }
@@ -251,6 +258,18 @@ export function calculateDPP(
     filterMod = 0.75;
     desc.defenderAbility = defender.ability;
   }
+
+  let metronomeMod = 1;
+  if (attacker.hasItem('Metronome') && move.timesUsedWithMetronome! >= 1) {
+    const timesUsedWithMetronome = Math.floor(move.timesUsedWithMetronome!);
+    if (timesUsedWithMetronome <= 9) {
+      metronomeMod = 1 + 0.1 * timesUsedWithMetronome;
+    } else {
+      metronomeMod = 2;
+    }
+    desc.attackerItem = attacker.item;
+  }
+
   let ebeltMod = 1;
   if (attacker.hasItem('Expert Belt') && typeEffectiveness > 1) {
     ebeltMod = 1.2;
@@ -276,28 +295,30 @@ export function calculateDPP(
     damage[i] = Math.floor(damage[i] * type2Effectiveness);
     damage[i] = Math.floor(damage[i] * filterMod);
     damage[i] = Math.floor(damage[i] * ebeltMod);
+    damage[i] = Math.floor(damage[i] * metronomeMod);
     damage[i] = Math.floor(damage[i] * tintedMod);
     damage[i] = Math.floor(damage[i] * berryMod);
     damage[i] = Math.max(1, damage[i]);
   }
   result.damage = damage;
 
-  if ((move.dropsStats && move.timesUsed! > 1) || move.hits > 1) {
+  if (move.timesUsed! > 1 || move.hits > 1) {
     // store boosts so intermediate boosts don't show.
     const origDefBoost = desc.defenseBoost;
     const origAtkBoost = desc.attackBoost;
     let numAttacks = 1;
-    if (move.dropsStats && move.timesUsed! > 1) {
+    if (move.timesUsed! > 1) {
       desc.moveTurns = `over ${move.timesUsed} turns`;
       numAttacks = move.timesUsed!;
     } else {
       numAttacks = move.hits;
     }
     let usedItems = [false, false];
+    const damageMatrix = [damage];
     for (let times = 1; times < numAttacks; times++) {
       usedItems = checkMultihitBoost(gen, attacker, defender, move,
         field, desc, usedItems[0], usedItems[1]);
-      let newBasePower = calculateBasePowerDPP(gen, attacker, defender, move, field, desc, times + 1);
+      let newBasePower = calculateBasePowerDPP(gen, attacker, defender, move, field, desc);
       newBasePower = calculateBPModsDPP(attacker, defender, move, field, desc, newBasePower);
       const newAtk = calculateAttackDPP(gen, attacker, defender, move, field, desc, isCritical);
       let baseDamage = Math.floor(
@@ -311,21 +332,23 @@ export function calculateDPP(
       }
       baseDamage = calculateFinalModsDPP(baseDamage, attacker, move, field, desc, isCritical);
 
-      let damageMultiplier = 0;
-      result.damage = result.damage.map(affectedAmount => {
+      const damageArray = [];
+      for (let i = 0; i < 16; i++) {
         let newFinalDamage = 0;
-        newFinalDamage = Math.floor((baseDamage * (85 + damageMultiplier)) / 100);
+        newFinalDamage = Math.floor((baseDamage * (85 + i)) / 100);
         newFinalDamage = Math.floor(newFinalDamage * stabMod);
         newFinalDamage = Math.floor(newFinalDamage * type1Effectiveness);
         newFinalDamage = Math.floor(newFinalDamage * type2Effectiveness);
         newFinalDamage = Math.floor(newFinalDamage * filterMod);
         newFinalDamage = Math.floor(newFinalDamage * ebeltMod);
+        newFinalDamage = Math.floor(newFinalDamage * metronomeMod);
         newFinalDamage = Math.floor(newFinalDamage * tintedMod);
         newFinalDamage = Math.max(1, newFinalDamage);
-        damageMultiplier++;
-        return affectedAmount + newFinalDamage;
-      });
+        damageArray[i] = newFinalDamage;
+      }
+      damageMatrix[times] = damageArray;
     }
+    result.damage = damageMatrix;
     desc.defenseBoost = origDefBoost;
     desc.attackBoost = origAtkBoost;
   }
@@ -348,17 +371,16 @@ export function calculateBasePowerDPP(
   const turnOrder = attacker.stats.spe > defender.stats.spe ? 'first' : 'last';
   switch (move.name) {
   case 'Brine':
-  case 'Wring Out':
     if (defender.curHP() <= defender.maxHP() / 2) {
       basePower *= 2;
       desc.moveBP = basePower;
     }
     break;
-  // case 'Eruption':
+  case 'Eruption':
   case 'Water Spout':
     basePower = Math.max(1, Math.floor((basePower * attacker.curHP()) / attacker.maxHP()));
     desc.moveBP = basePower;
-    break; 
+    break;
   case 'Facade':
     if (attacker.hasStatus('par', 'psn', 'tox', 'brn')) {
       basePower = move.bp * 2;
@@ -372,14 +394,14 @@ export function calculateBasePowerDPP(
     desc.moveBP = basePower;
     break;
   case 'Fling':
-    basePower = getFlingPower(attacker.item);
+    basePower = getFlingPower(attacker.item, gen.num);
     desc.moveBP = basePower;
     desc.attackerItem = attacker.item;
     break;
   case 'Grass Knot':
   case 'Low Kick':
     const w = defender.weightkg;
-    basePower = w > 200 ? 120 : w > 100 ? 100 : w > 50 ? 80 : w > 25 ? 60 : w > 10 ? 40 : 20;
+    basePower = w >= 200 ? 120 : w >= 100 ? 100 : w >= 50 ? 80 : w >= 25 ? 60 : w >= 10 ? 40 : 20;
     desc.moveBP = basePower;
     break;
   case 'Gyro Ball':
@@ -387,7 +409,6 @@ export function calculateBasePowerDPP(
     desc.moveBP = basePower;
     break;
   case 'Payback':
-  case 'Revenge':
     if (turnOrder !== 'first') {
       basePower *= 2;
       desc.moveBP = basePower;
@@ -397,14 +418,14 @@ export function calculateBasePowerDPP(
     basePower = Math.min(200, 60 + 20 * countBoosts(gen, defender.boosts));
     desc.moveBP = basePower;
     break;
+  case 'Pursuit':
+    const switching = field.defenderSide.isSwitching === 'out';
+    basePower = move.bp * (switching ? 2 : 1);
+    if (switching) desc.isSwitching = 'out';
+    desc.moveBP = basePower;
+    break;
   case 'Wake-Up Slap':
     if (defender.hasStatus('slp')) {
-      basePower *= 2;
-      desc.moveBP = basePower;
-    }
-    break;
-  case 'Smelling Salts':
-    if (defender.hasStatus('par')) {
       basePower *= 2;
       desc.moveBP = basePower;
     }
@@ -415,31 +436,18 @@ export function calculateBasePowerDPP(
     basePower = 80;
     desc.moveName = 'Tri Attack';
     break;
-  /* case 'Crush Grip':
+  case 'Crush Grip':
   case 'Wring Out':
     basePower = Math.floor((defender.curHP() * 120) / defender.maxHP()) + 1;
     desc.moveBP = basePower;
-    break; */
-  case 'Psywave':
-  // case 'Fury Cutter':
+    break;
+  case 'Triple Kick':
     basePower = hit * 10;
     desc.moveBP = move.hits === 2 ? 30 : move.hits === 3 ? 60 : 10;
     break;
   case 'Weather Ball':
     basePower = move.bp * (field.weather ? 2 : 1);
     desc.moveBP = basePower;
-    break;
-    // 20 -> 40 -> 60
-  case 'Fury Cutter':
-  case 'Triple Axel':
-  case 'Triple Kick':
-  case 'Rock Wrecker':
-    basePower = hit * 20;
-    desc.moveBP = move.hits === 2 ? 60 : move.hits === 3 ? 120 : 20;
-    break;
-  case 'Trump Card':
-    basePower = 200;
-    desc.moveBP = 200;
     break;
   default:
     basePower = move.bp;
@@ -460,6 +468,11 @@ export function calculateBPModsDPP(
     desc.isHelpingHand = true;
   }
 
+  if (field.attackerSide.isCharge && move.hasType('Electric')) {
+    basePower = Math.floor(basePower * 2);
+    desc.isCharge = true;
+  }
+
   if (attacker.hasAbility('Technician') && basePower <= 60) {
     basePower = Math.floor(basePower * 1.5);
     desc.attackerAbility = attacker.ability;
@@ -470,8 +483,6 @@ export function calculateBPModsDPP(
       (attacker.hasItem('Wise Glasses') && !isPhysical)) {
     basePower = Math.floor(basePower * 1.1);
     desc.attackerItem = attacker.item;
-  } else if (move.hasType(getItemBoostType(attacker.item)) && attacker.item && attacker.item.includes("Plate")) {
-    basePower = Math.floor(basePower * 1.5);
   } else if (move.hasType(getItemBoostType(attacker.item)) ||
     (attacker.hasItem('Adamant Orb') &&
      attacker.named('Dialga') &&
@@ -481,7 +492,8 @@ export function calculateBPModsDPP(
      move.hasType('Water', 'Dragon')) ||
     (attacker.hasItem('Griseous Orb') &&
      attacker.named('Giratina-Origin') &&
-     move.hasType('Ghost', 'Dragon'))
+     move.hasType('Ghost', 'Dragon')) ||
+    (move.named('Struggle') && getItemBoostType(attacker.item) === 'Normal')
   ) {
     basePower = Math.floor(basePower * 1.2);
     desc.attackerItem = attacker.item;
@@ -520,7 +532,7 @@ export function calculateBPModsDPP(
     }
     desc.attackerAbility = attacker.ability;
   }
-  
+
   return basePower;
 }
 
@@ -535,21 +547,22 @@ export function calculateAttackDPP(
 ) {
   const isPhysical = move.category === 'Physical';
   const attackStat = isPhysical ? 'atk' : 'spa';
-  desc.attackEVs = getStatDescriptionText(gen, attacker, attackStat, attacker.nature);
-  let attack: number;
+  desc.attackEVs =
+    getStatDescriptionText(gen, attacker, attackStat, field.attackerSide.isPowerTrick);
+  if (field.attackerSide.isPowerTrick && isPhysical) {
+    desc.isPowerTrickAttacker = true;
+  }
+  let attack = attacker.rawStats[attackStat];
   const attackBoost = attacker.boosts[attackStat];
-  const rawAttack = attacker.rawStats[attackStat];
-  if (attackBoost === 0 || (isCritical && attackBoost < 0)) {
-    attack = rawAttack;
-  } else if (defender.hasAbility('Unaware')) {
-    attack = rawAttack;
+
+  if (defender.hasAbility('Unaware')) {
     desc.defenderAbility = defender.ability;
   } else if (attacker.hasAbility('Simple')) {
-    attack = getSimpleModifiedStat(rawAttack, attackBoost);
+    attack = getSimpleModifiedStat(attack, attackBoost);
     desc.attackerAbility = attacker.ability;
     desc.attackBoost = attackBoost;
-  } else {
-    attack = getModifiedStat(rawAttack, attackBoost);
+  } else if (attackBoost > 0 || (!isCritical && attackBoost < 0)) {
+    attack = getModifiedStat(attack, attackBoost);
     desc.attackBoost = attackBoost;
   }
 
@@ -607,21 +620,22 @@ export function calculateDefenseDPP(
 ) {
   const isPhysical = move.category === 'Physical';
   const defenseStat = isPhysical ? 'def' : 'spd';
-  desc.defenseEVs = getStatDescriptionText(gen, defender, defenseStat, defender.nature);
-  let defense: number;
+  desc.defenseEVs =
+    getStatDescriptionText(gen, defender, defenseStat, field.defenderSide.isPowerTrick);
+  let defense = defender.rawStats[defenseStat];
+  if (field.defenderSide.isPowerTrick && isPhysical) {
+    desc.isPowerTrickDefender = true;
+  }
   const defenseBoost = defender.boosts[defenseStat];
-  const rawDefense = defender.rawStats[defenseStat];
-  if (defenseBoost === 0 || (isCritical && defenseBoost > 0)) {
-    defense = rawDefense;
-  } else if (attacker.hasAbility('Unaware')) {
-    defense = rawDefense;
+
+  if (attacker.hasAbility('Unaware')) {
     desc.attackerAbility = attacker.ability;
   } else if (defender.hasAbility('Simple')) {
-    defense = getSimpleModifiedStat(rawDefense, defenseBoost);
+    defense = getSimpleModifiedStat(defense, defenseBoost);
     desc.defenderAbility = defender.ability;
     desc.defenseBoost = defenseBoost;
-  } else {
-    defense = getModifiedStat(rawDefense, defenseBoost);
+  } else if (defenseBoost < 0 || (!isCritical && defenseBoost > 0)) {
+    defense = getModifiedStat(defense, defenseBoost);
     desc.defenseBoost = defenseBoost;
   }
 
@@ -696,7 +710,7 @@ function calculateFinalModsDPP(
   } else if (
     (field.hasWeather('Sun') && move.hasType('Water')) ||
     (field.hasWeather('Rain') && move.hasType('Fire')) ||
-    (move.named('Solar Beam') && field.hasWeather('Rain', 'Sand', 'Hail', 'Fog'))
+    (move.named('Solar Beam') && field.hasWeather('Rain', 'Sand', 'Hail'))
   ) {
     baseDamage = Math.floor(baseDamage * 0.5);
     desc.weather = field.weather;
@@ -724,10 +738,6 @@ function calculateFinalModsDPP(
     desc.attackerItem = attacker.item;
   }
 
-  if (move.named('Pursuit', 'Rage') && field.defenderSide.isSwitching === 'out') {
-    baseDamage = Math.floor(baseDamage * 2);
-    desc.isSwitching = 'out';
-  }
   return baseDamage;
 }
 

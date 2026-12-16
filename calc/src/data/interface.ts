@@ -1,6 +1,6 @@
 export interface As<T> {__brand: T}
 export type ID = (string & As<'ID'>) | (string & { __isID: true }) | '';
-export type GenerationNum = 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9;
+export type GenerationNum = 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9;
 export type GenderName = 'M' | 'F' | 'N';
 export type StatID = 'hp' | StatIDExceptHP;
 export type StatIDExceptHP = 'atk' | 'def' | 'spa' | 'spd' | 'spe';
@@ -16,7 +16,7 @@ export type StatusName = 'slp' | 'psn' | 'brn' | 'frz' | 'par' | 'tox';
 export type GameType = 'Singles' | 'Doubles';
 export type Terrain = 'Electric' | 'Grassy' | 'Psychic' | 'Misty';
 export type Weather =
-  | 'Sand' | 'Sun' | 'Rain' | 'Hail' | 'Snow' | 'Fog' | 'Harsh Sunshine' | 'Heavy Rain' | 'Strong Winds';
+  | 'Sand' | 'Sun' | 'Rain' | 'Hail' | 'Snow' | 'Harsh Sunshine' | 'Heavy Rain' | 'Strong Winds';
 
 export type NatureName =
   'Adamant' | 'Bashful' | 'Bold' | 'Brave' | 'Calm' |
@@ -75,7 +75,7 @@ export interface Items {
 
 export interface Item extends Data<ItemName> {
   readonly kind: 'Item';
-  readonly megaEvolves?: SpeciesName;
+  readonly megaStone?: Readonly<{[megaEvolves: SpeciesName]: SpeciesName}>;
   readonly isBerry?: boolean;
   readonly naturalGift?: Readonly<{basePower: number; type: TypeName}>;
 }
@@ -127,7 +127,7 @@ export interface Move extends Data<MoveName> {
   readonly zMove?: {
     basePower?: number;
   };
-  readonly isMax?: boolean | string;
+  readonly isMax?: boolean | 'gmax';
   readonly maxMove?: {
     basePower: number;
   };
@@ -145,11 +145,12 @@ export interface Specie extends Data<SpeciesName> {
   readonly types: [TypeName] | [TypeName, TypeName];
   readonly baseStats: Readonly<StatsTable>;
   readonly weightkg: number;
-  readonly nfe?: boolean;
   readonly gender?: GenderName;
+  readonly nfe?: boolean;
+  readonly abilities?: {0: AbilityName | ''};
+  readonly canGigantamax?: MoveName;
   readonly otherFormes?: SpeciesName[];
   readonly baseSpecies?: SpeciesName;
-  readonly abilities?: {0: AbilityName | ''};
 }
 
 export interface Types {

@@ -15,7 +15,6 @@ export class Field implements State.Field {
   isSwordOfRuin?: boolean;
   isTabletsOfRuin?: boolean;
   isVesselOfRuin?: boolean;
-  naturePowerTarget?: string;
   attackerSide: Side;
   defenderSide: Side;
 
@@ -33,7 +32,6 @@ export class Field implements State.Field {
     this.isSwordOfRuin = field.isSwordOfRuin || false;
     this.isTabletsOfRuin = field.isTabletsOfRuin || false;
     this.isVesselOfRuin = field.isVesselOfRuin || false;
-    this.naturePowerTarget = field.naturePowerTarget || undefined;
 
     this.attackerSide = new Side(field.attackerSide || {});
     this.defenderSide = new Side(field.defenderSide || {});
@@ -69,7 +67,6 @@ export class Field implements State.Field {
       isSwordOfRuin: this.isSwordOfRuin,
       isTabletsOfRuin: this.isTabletsOfRuin,
       isVesselOfRuin: this.isVesselOfRuin,
-      naturePowerTarget: this.naturePowerTarget,
     });
   }
 }
@@ -86,10 +83,15 @@ export class Side implements State.Side {
   isLightScreen: boolean;
   isProtected: boolean;
   isSeeded: boolean;
+  isNightmared: boolean;
+  isSaltCured: boolean;
   isForesight: boolean;
+  isCharge: boolean;
+  isFireBoost: boolean;
   isTailwind: boolean;
   isHelpingHand: boolean;
   isFlowerGift: boolean;
+  isPowerTrick?: boolean;
   isFriendGuard: boolean;
   isAuroraVeil: boolean;
   isBattery: boolean;
@@ -109,10 +111,15 @@ export class Side implements State.Side {
     this.isLightScreen = !!side.isLightScreen;
     this.isProtected = !!side.isProtected;
     this.isSeeded = !!side.isSeeded;
+    this.isNightmared = !!side.isNightmared;
+    this.isSaltCured = !!side.isSaltCured;
     this.isForesight = !!side.isForesight;
+    this.isCharge = !!side.isCharge;
+    this.isFireBoost = !!side.isFireBoost;
     this.isTailwind = !!side.isTailwind;
     this.isHelpingHand = !!side.isHelpingHand;
     this.isFlowerGift = !!side.isFlowerGift;
+    this.isPowerTrick = !!side.isPowerTrick;
     this.isFriendGuard = !!side.isFriendGuard;
     this.isAuroraVeil = !!side.isAuroraVeil;
     this.isBattery = !!side.isBattery;

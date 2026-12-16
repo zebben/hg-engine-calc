@@ -103,11 +103,6 @@ export function calculateRBYGSC(
   if (move.hits > 1) {
     desc.hits = move.hits;
   }
-  // Triple Kick's damage increases by 10 after each consecutive hit (10, 20, 30), this is a hack
-  if (move.name === 'Triple Kick') {
-    move.bp = move.hits === 2 ? 15 : move.hits === 3 ? 20 : 10;
-    desc.moveBP = move.bp;
-  }
 
   // Flail and Reversal are variable BP and never crit
   if (move.named('Flail', 'Reversal')) {
@@ -213,13 +208,14 @@ export function calculateRBYGSC(
     desc.isSwitching = 'out';
   }
 
-  // In Gen 2 and no other gens, Dragon Fang in a no-op and Dragon Scale erroneously has its effect
+  // In Gen 2 and no other gens, Dragon Fang is a no-op and Dragon Scale erroneously has its effect
   const itemBoostType =
     attacker.hasItem('Dragon Fang')
       ? undefined
       : getItemBoostType(attacker.hasItem('Dragon Scale') ? 'Dragon Fang' : attacker.item);
 
-  if (move.hasType(itemBoostType)) {
+  if (move.hasType(itemBoostType) ||
+    (move.named('Struggle') && itemBoostType === 'Normal')) {
     baseDamage = Math.floor(baseDamage * 1.1);
     desc.attackerItem = attacker.item;
   }
@@ -255,24 +251,36 @@ export function calculateRBYGSC(
     return result;
   }
 
-  result.damage = [];
+  const damage = [];
   for (let i = 217; i <= 255; i++) {
     if (gen.num === 2) { // in gen 2 damage is always rounded up to 1. TODO ADD TESTS
-      result.damage[i - 217] = Math.max(1, Math.floor((baseDamage * i) / 255));
+      damage[i - 217] = Math.max(1, Math.floor((baseDamage * i) / 255));
     } else {
       if (baseDamage === 1) { // in gen 1 the random factor multiplication is skipped if damage = 1
-        result.damage[i - 217] = 1;
+        damage[i - 217] = 1;
       } else {
-        result.damage[i - 217] = Math.floor((baseDamage * i) / 255);
+        damage[i - 217] = Math.floor((baseDamage * i) / 255);
       }
     }
   }
+  result.damage = damage;
 
   if (move.hits > 1) {
-    for (let times = 0; times < move.hits; times++) {
-      let damageMultiplier = 217;
-      result.damage = result.damage.map(affectedAmount => {
-        if (times) {
+    const damageMatrix = [damage];
+    if (move.named('Triple Kick')) {
+      desc.moveBP = move.hits === 2 ? 30 : move.hits === 3 ? 60 : 10;
+      for (let hit = 1; hit < move.hits; hit++) {
+        const tripleKickMulti = move.clone();
+        tripleKickMulti.hits = 1;
+        tripleKickMulti.bp = (hit + 1) * 10;
+        damageMatrix[hit] = calculateRBYGSC(
+          gen, attacker, defender, tripleKickMulti, field
+        ).damage as number[];
+      }
+    } else {
+      for (let times = 1; times < move.hits; times++) {
+        const damage = [];
+        for (let damageMultiplier = 217; damageMultiplier <= 255; damageMultiplier++) {
           let newFinalDamage = 0;
           // in gen 2 damage is always rounded up to 1. TODO ADD TESTS
           if (gen.num === 2) {
@@ -285,12 +293,12 @@ export function calculateRBYGSC(
               newFinalDamage = Math.floor((baseDamage * damageMultiplier) / 255);
             }
           }
-          damageMultiplier++;
-          return affectedAmount + newFinalDamage;
+          damage[damageMultiplier - 217] = newFinalDamage;
         }
-        return affectedAmount;
-      });
+        damageMatrix[times] = damage;
+      }
     }
+    result.damage = damageMatrix;
   }
 
   return result;
