@@ -116,6 +116,10 @@ $("input:radio[name='format']").change(function () {
 
 var defaultLevel = 100;
 
+$(".evs").change(function () {
+	validate($(this), 0, 252);
+});
+
 // auto-calc stats and current HP on change
 $(".level").bind("keyup change", function () {
 	var poke = $(this).closest(".poke-info");
@@ -345,7 +349,16 @@ function autosetWeather(ability, i) {
 			$("#sand").prop("checked", true);
 			break;
 		case "Snow Warning":
-			$("#hail").prop("checked", true);
+			$(gen >= 9 ? "#snow" : "#hail").prop("checked", true);
+			break;
+		case "Desolate Land":
+			$("#harsh-sunshine").prop("checked", true);
+			break;
+		case "Primordial Sea":
+			$("#heavy-rain").prop("checked", true);
+			break;
+		case "Delta Stream":
+			$("#strong-winds").prop("checked", true);
 			break;
 		default:
 			// $("input:radio[name='weather'][value='']").prop("checked", true);
@@ -763,6 +776,7 @@ $(".set-selector").change(function () {
 			}
 		} else {
 			pokeObj.find(".level").val(defaultLevel);
+			pokeObj.find(".evs").val(0);
 			pokeObj.find(".hp .ivs").val(31);
 			for (i = 0; i < LEGACY_STATS[gen].length; i++) {
 				pokeObj.find("." + LEGACY_STATS[gen][i] + " .ivs").val(31);
@@ -1024,7 +1038,6 @@ function createPokemon(pokeInfo) {
 			ivs: ivs,
 			evs: evs,
 			isDynamaxed: isDynamaxed,
-			isSaltCure: pokeInfo.find(".saltcure").is(":checked"),
 			alliesFainted: parseInt(pokeInfo.find(".alliesFainted").val()),
 			boostedStat: pokeInfo.find(".boostedStat").val() || undefined,
 			teraType: teraType,
@@ -1113,6 +1126,10 @@ function createField() {
 	var isLightScreen = [$("#lightScreenL").prop("checked"), $("#lightScreenR").prop("checked")];
 	var isProtected = [$("#protectL").prop("checked"), $("#protectR").prop("checked")];
 	var isSeeded = [$("#leechSeedL").prop("checked"), $("#leechSeedR").prop("checked")];
+	var isNightmared = [$("#nightmareL").prop("checked"), $("#nightmareR").prop("checked")];
+	var isSaltCured = [$("#saltCureL").prop("checked"), $("#saltCureR").prop("checked")];
+	var isPowerTrick = [$("#powerTrickL").prop("checked"), $("#powerTrickR").prop("checked")];
+	var isSteelySpirit = [$("#steelySpiritL").prop("checked"), $("#steelySpiritR").prop("checked")];
 	var isForesight = [$("#foresightL").prop("checked"), $("#foresightR").prop("checked")];
 	var isHelpingHand = [$("#helpingHandL").prop("checked"), $("#helpingHandR").prop("checked")];
 	var isTailwind = [$("#tailwindL").prop("checked"), $("#tailwindR").prop("checked")];
@@ -1137,6 +1154,10 @@ function createField() {
 			isLightScreen: isLightScreen[i],
 			isProtected: isProtected[i],
 			isSeeded: isSeeded[i],
+			isNightmared: isNightmared[i],
+			isSaltCured: isSaltCured[i],
+			isPowerTrick: isPowerTrick[i],
+			isSteelySpirit: isSteelySpirit[i],
 			isForesight: isForesight[i],
 			isTailwind: isTailwind[i],
 			isHelpingHand: isHelpingHand[i],
@@ -1231,10 +1252,14 @@ var SETDEX = [
 	{},
 ];
 var gen, genWasChanged, notation, pokedex, setdex, partyOrder, flags, typeChart, moves, abilities, items, calcHP, calcStat, GENERATION;
+var configuredGeneration = HG_ENGINE_CONFIG.mechanicsGeneration;
+if (typeof configuredGeneration !== "number" || configuredGeneration % 1 !== 0 || configuredGeneration < 1 || configuredGeneration > 9) {
+	throw new Error("HG_ENGINE_CONFIG.mechanicsGeneration must be an integer from 1 to 9.");
+}
 
 $(".gen").change(function () {
 	/*eslint-disable */
-	gen = ~~$(this).val() || 4;
+	gen = ~~$(this).val() || configuredGeneration;
 	GENERATION = calc.Generations.get(gen);
 	genWasChanged = true;
 	/* eslint-enable */
@@ -1276,6 +1301,10 @@ function getFirstValidSetOption() {
 	for (var i = 1; i < sets.length; i++) {
 		if (sets[i].id && sets[i].id.indexOf('(Blank Set)') === -1) return sets[i];
 	}
+	// Generations without trainer presets still need an editable starting Pokémon.
+	for (var j = 0; j < sets.length; j++) {
+		if (sets[j].id) return sets[j];
+	}
 	return undefined;
 }
 
@@ -1287,6 +1316,11 @@ function clearField() {
 	$("#singles-format").prop("checked", true);
 	$("#clear").prop("checked", true);
 	$("#gravity").prop("checked", false);
+	$("#magicroom, #wonderroom").prop("checked", false);
+	$("#nightmareL, #nightmareR, #saltCureL, #saltCureR").prop("checked", false);
+	$("#powerTrickL, #powerTrickR, #steelySpiritL, #steelySpiritR").prop("checked", false);
+	$("#friendGuardL, #friendGuardR, #auroraVeilL, #auroraVeilR").prop("checked", false);
+	$("#batteryL, #batteryR, #powerSpotL, #powerSpotR").prop("checked", false);
 	$("#srL").prop("checked", false);
 	$("#srR").prop("checked", false);
 	$("#spikesL0").prop("checked", true);
@@ -2004,11 +2038,11 @@ function renderFlagsBox(box, trainerName, label) {
 }
 
 $(document).ready(function () {
-	var g = 4;
+	var title = (HG_ENGINE_CONFIG.hackName || "hg-engine") + " Damage Calculator";
+	document.title = title;
+	$(".title-text").text(title);
 	CURRENT_TRAINER = "";
-	$("#gen" + g).change();
-	// $("#gen" + g).prop("checked", true);
-	// $("#gen" + g).change();
+	$("#gen" + configuredGeneration).prop("checked", true).change();
 	$("#percentage").prop("checked", true);
 	$("#percentage").change();
 	$("#singles-format").prop("checked", true);

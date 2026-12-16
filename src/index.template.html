@@ -3,7 +3,7 @@
 
 <head>
     <meta charset="UTF-8" />
-    <title>Platinum Kaizo Damage Calculator</title>
+    <title>hg-engine Damage Calculator</title>
 	 <link rel="icon" type="image/x-icon" href="./img/favicon.png">
     <link type="text/css" rel="stylesheet" href="./js/vendor/select2/select2.css" />
     <link type="text/css" rel="stylesheet" href="./css/main.css?" />
@@ -36,7 +36,7 @@
     <div class="hide" id="popup-container"></div>
 
     <div class="wrapper" id="calc-wrapper">
-        <span class="title-text">Platinum Kaizo Damage Calculator</span>
+        <span class="title-text">hg-engine Damage Calculator</span>
         <span class="update-text hide" title="Reload the page to get the latest changes!" onclick="location.reload()">(Update available!)</span>
         <div class="settings" aria-label="Settings" role="region">
             <span class="genSelection hide" aria-labelledby="selectGenInstruction" role="radiogroup" title="Select the generation.">
@@ -44,7 +44,7 @@
                 <input class="gen visually-hidden" type="radio" name="gen" value="1" id="gen1" /><label class="btn btn-small btn-left" for="gen1">RBY</label>
                 <input class="gen visually-hidden" type="radio" name="gen" value="2" id="gen2" /><label class="btn btn-small btn-mid" for="gen2">GSC</label>
                 <input class="gen visually-hidden" type="radio" name="gen" value="3" id="gen3" /><label class="btn btn-small btn-mid" for="gen3">ADV</label>
-                <input class="gen visually-hidden" type="radio" name="gen" value="4" id="gen4" checked="checked" /><label class="btn btn-small btn-mid" for="gen4">DPP</label>
+                <input class="gen visually-hidden" type="radio" name="gen" value="4" id="gen4" /><label class="btn btn-small btn-mid" for="gen4">DPP</label>
                 <input class="gen visually-hidden" type="radio" name="gen" value="5" id="gen5" /><label class="btn btn-small btn-mid" for="gen5">B/W</label>
                 <input class="gen visually-hidden" type="radio" name="gen" value="6" id="gen6" /><label class="btn btn-small btn-mid" for="gen6">X/Y</label>
                 <input class="gen visually-hidden" type="radio" name="gen" value="7" id="gen7" /><label class="btn btn-small btn-mid" for="gen7">S/M</label>
@@ -168,6 +168,7 @@
                                 <th></th>
                                 <th scope="col">Base</th>
                                 <th class="gen-specific g3 g4 g5 g6 g7 g8 g9" scope="col">IVs</th>
+                                <th class="gen-specific g3 g4 g5 g6 g7 g8 g9" scope="col">EVs</th>
                                 <th></th>
                                 <th></th>
                                 <th></th>
@@ -184,6 +185,9 @@
                                 <td class="gen-specific g3 g4 g5 g6 g7 g8 g9">
                                     <input class="ivs calc-trigger" value="31" inputmode="decimal" />
                                 </td>
+                                <td class="gen-specific g3 g4 g5 g6 g7 g8 g9">
+                                    <input aria-label="EVs" class="evs calc-trigger" value="0" type="number" min="0" max="252" inputmode="decimal" />
+                                </td>
                                 <td><span class="total">341</span>
                                 </td>
                                 <td></td>
@@ -197,6 +201,9 @@
                                 </td>
                                 <td class="gen-specific g3 g4 g5 g6 g7 g8 g9">
                                     <input class="ivs calc-trigger" value="31" inputmode="decimal" />
+                                </td>
+                                <td class="gen-specific g3 g4 g5 g6 g7 g8 g9">
+                                    <input aria-label="EVs" class="evs calc-trigger" value="0" type="number" min="0" max="252" inputmode="decimal" />
                                 </td>
                                 <td><span class="total">236</span>
                                 </td>
@@ -231,6 +238,9 @@
                                 <td class="gen-specific g3 g4 g5 g6 g7 g8 g9">
                                     <input class="ivs calc-trigger" value="31" inputmode="decimal" />
                                 </td>
+                                <td class="gen-specific g3 g4 g5 g6 g7 g8 g9">
+                                    <input aria-label="EVs" class="evs calc-trigger" value="0" type="number" min="0" max="252" inputmode="decimal" />
+                                </td>
                                 <td><span class="total">236</span>
                                 </td>
                                 <td>
@@ -263,6 +273,9 @@
                                 </td>
                                 <td class="gen-specific g3 g4 g5 g6 g7 g8 g9">
                                     <input class="ivs calc-trigger" value="31" inputmode="decimal" />
+                                </td>
+                                <td class="gen-specific g3 g4 g5 g6 g7 g8 g9">
+                                    <input aria-label="EVs" class="evs calc-trigger" value="0" type="number" min="0" max="252" inputmode="decimal" />
                                 </td>
                                 <td><span class="total">236</span>
                                 </td>
@@ -297,6 +310,9 @@
                                 <td class="gen-specific g3 g4 g5 g6 g7 g8 g9">
                                     <input class="ivs calc-trigger" value="31" inputmode="decimal" />
                                 </td>
+                                <td class="gen-specific g3 g4 g5 g6 g7 g8 g9">
+                                    <input aria-label="EVs" class="evs calc-trigger" value="0" type="number" min="0" max="252" inputmode="decimal" />
+                                </td>
                                 <td><span class="total">236</span>
                                 </td>
                                 <td>
@@ -329,6 +345,9 @@
                                 </td>
                                 <td class="gen-specific g3 g4 g5 g6 g7 g8 g9">
                                     <input class="ivs calc-trigger" value="31" inputmode="decimal" />
+                                </td>
+                                <td class="gen-specific g3 g4 g5 g6 g7 g8 g9">
+                                    <input aria-label="EVs" class="evs calc-trigger" value="0" type="number" min="0" max="252" inputmode="decimal" />
                                 </td>
                                 <td><span class="total">236</span>
                                 </td>
@@ -688,6 +707,24 @@
                         <input class="visually-hidden calc-trigger" type="radio" name="format" value="Doubles" id="doubles-format" />
                         <label class="btn btn-right" for="doubles-format">Doubles</label>
                     </div>
+                    <div class="gen-specific g6 g7 g8 g9" style="margin: 5px auto;" role="group" aria-label="Terrain">
+                        <span class="gen-specific g6 g7 g8 g9">
+                            <input class="visually-hidden terrain-trigger calc-trigger" type="checkbox" name="terrain" value="Electric" id="electric" />
+                            <label class="btn btn-small" for="electric">Electric</label>
+                        </span>
+                        <span class="gen-specific g6 g7 g8 g9">
+                            <input class="visually-hidden terrain-trigger calc-trigger" type="checkbox" name="terrain" value="Grassy" id="grassy" />
+                            <label class="btn btn-small" for="grassy">Grassy</label>
+                        </span>
+                        <span class="gen-specific g6 g7 g8 g9">
+                            <input class="visually-hidden terrain-trigger calc-trigger" type="checkbox" name="terrain" value="Misty" id="misty" />
+                            <label class="btn btn-small" for="misty">Misty</label>
+                        </span>
+                        <span class="gen-specific g7 g8 g9">
+                            <input class="visually-hidden terrain-trigger calc-trigger" type="checkbox" name="terrain" value="Psychic" id="psychic" />
+                            <label class="btn btn-small" for="psychic">Psychic</label>
+                        </span>
+                    </div>
                     <div aria-labelledby="selectWeatherInstruction" role="radiogroup">
                         <span class="visually-hidden" id="selectWeatherInstruction">Select the current weather condition.</span>
                         <div class="gen-specific g3 g4 g5 g6 g7 g8 g9" style="width: 23.4em; margin: 5px auto;" title="Select the current weather condition.">
@@ -699,11 +736,31 @@
                             <label class="btn btn-small btn-mid" for="rain">Rain</label>
                             <input class="visually-hidden calc-trigger" type="radio" name="weather" value="Sand" id="sand" />
                             <label class="btn btn-small btn-mid" for="sand">Sand</label>
-                            <input class="visually-hidden calc-trigger" type="radio" name="weather" value="Hail" id="hail" />
-                            <label class="btn btn-small btn-mid" for="hail">Hail</label>
+                            <span class="gen-specific g3 g4 g5 g6 g7 g8">
+                                <input class="visually-hidden calc-trigger" type="radio" name="weather" value="Hail" id="hail" />
+                                <label class="btn btn-small btn-mid" for="hail">Hail</label>
+                            </span>
+                            <span class="gen-specific g9">
+                                <input class="visually-hidden calc-trigger" type="radio" name="weather" value="Snow" id="snow" />
+                                <label class="btn btn-small btn-mid" for="snow">Snow</label>
+                            </span>
                             <input class="visually-hidden calc-trigger" type="radio" name="weather" value="Fog" id="fog" />
                             <label class="btn btn-small btn-right" for="fog">Fog</label>
                         </div>
+                    </div>
+                    <div class="gen-specific g6 g7 g8 g9" style="margin: 5px auto;" role="group" aria-label="Extreme weather">
+                        <input class="visually-hidden calc-trigger" type="radio" name="weather" value="Harsh Sunshine" id="harsh-sunshine" />
+                        <label class="btn btn-small" for="harsh-sunshine">Harsh Sunshine</label>
+                        <input class="visually-hidden calc-trigger" type="radio" name="weather" value="Heavy Rain" id="heavy-rain" />
+                        <label class="btn btn-small" for="heavy-rain">Heavy Rain</label>
+                        <input class="visually-hidden calc-trigger" type="radio" name="weather" value="Strong Winds" id="strong-winds" />
+                        <label class="btn btn-small" for="strong-winds">Strong Winds</label>
+                    </div>
+                    <div class="gen-specific g5 g6 g7 g8 g9" style="margin: 5px auto;">
+                        <input class="visually-hidden calc-trigger" type="checkbox" id="magicroom" />
+                        <label class="btn btn-xwide" for="magicroom">Magic Room</label>
+                        <input class="visually-hidden calc-trigger" type="checkbox" id="wonderroom" />
+                        <label class="btn btn-xwide" for="wonderroom">Wonder Room</label>
                     </div>
                     <div class="gen-specific g4 g5 g6 g7 g8 g9" style="width: 5.3em; margin: 5px auto;" title="Is gravity in effect?">
                         <span hidden id="gravityInstruction">Is gravity in effect?</span>
@@ -796,6 +853,26 @@
                                 </div></td>
                             </tr>
                             <tr class="gen-specific g2 g3 g4 g5 g6 g7 g8 g9">
+                                <td><div class="left" title="Has this Pokémon been affected by Nightmare?">
+                                    <input class="visually-hidden calc-trigger" type="checkbox" id="nightmareL" />
+                                    <label class="btn btn-xwide" for="nightmareL">Nightmare</label>
+                                </div></td>
+                                <td><div class="right" title="Has this Pokémon been affected by Nightmare?">
+                                    <input class="visually-hidden calc-trigger" type="checkbox" id="nightmareR" />
+                                    <label class="btn btn-xwide" for="nightmareR">Nightmare</label>
+                                </div></td>
+                            </tr>
+                            <tr class="gen-specific g9">
+                                <td><div class="left" title="Has this Pokémon been affected by Salt Cure?">
+                                    <input class="visually-hidden calc-trigger" type="checkbox" id="saltCureL" />
+                                    <label class="btn btn-xwide" for="saltCureL">Salt Cure</label>
+                                </div></td>
+                                <td><div class="right" title="Has this Pokémon been affected by Salt Cure?">
+                                    <input class="visually-hidden calc-trigger" type="checkbox" id="saltCureR" />
+                                    <label class="btn btn-xwide" for="saltCureR">Salt Cure</label>
+                                </div></td>
+                            </tr>
+                            <tr class="gen-specific g2 g3 g4 g5 g6 g7 g8 g9">
                                 <td><div class="left" title="Has this Pok&eacute;mon been revealed with Foresight or Odor Sleuth?">
                                     <div hidden id="selectRevealInstruction">Has this Pok&eacute;mon been revealed with Foresight or Odor Sleuth?</div>
                                     <input aria-describedby="selectRevealInstruction" class="visually-hidden calc-trigger" type="checkbox" id="foresightL" />
@@ -837,6 +914,66 @@
                                 <td><div class="right" title="Is the Pok&eacute;mon affected by an ally's Flower Gift?">
                                     <input aria-describedby="selectFlowerGiftInstruction" class="visually-hidden calc-trigger" type="checkbox" id="flowerGiftR" />
                                     <label class="btn btn-xxwide" for="flowerGiftR">Flower Gift</label>
+                                </div></td>
+                            </tr>
+                            <tr class="gen-specific g4 g5 g6 g7 g8 g9">
+                                <td><div class="left" title="Has this Pokémon swapped its Attack and Defense with Power Trick?">
+                                    <input class="visually-hidden calc-trigger" type="checkbox" id="powerTrickL" />
+                                    <label class="btn btn-xwide" for="powerTrickL">Power Trick</label>
+                                </div></td>
+                                <td><div class="right" title="Has this Pokémon swapped its Attack and Defense with Power Trick?">
+                                    <input class="visually-hidden calc-trigger" type="checkbox" id="powerTrickR" />
+                                    <label class="btn btn-xwide" for="powerTrickR">Power Trick</label>
+                                </div></td>
+                            </tr>
+                            <tr class="gen-specific g8 g9">
+                                <td><div class="left" title="Is an ally with Steely Spirit boosting this Pokémon?">
+                                    <input class="visually-hidden calc-trigger" type="checkbox" id="steelySpiritL" />
+                                    <label class="btn btn-xwide" for="steelySpiritL">Steely Spirit</label>
+                                </div></td>
+                                <td><div class="right" title="Is an ally with Steely Spirit boosting this Pokémon?">
+                                    <input class="visually-hidden calc-trigger" type="checkbox" id="steelySpiritR" />
+                                    <label class="btn btn-xwide" for="steelySpiritR">Steely Spirit</label>
+                                </div></td>
+                            </tr>
+                            <tr class="gen-specific g5 g6 g7 g8 g9">
+                                <td><div class="left" title="Is an ally with Friend Guard protecting this Pokémon?">
+                                    <input class="visually-hidden calc-trigger" type="checkbox" id="friendGuardL" />
+                                    <label class="btn btn-xwide" for="friendGuardL">Friend Guard</label>
+                                </div></td>
+                                <td><div class="right" title="Is an ally with Friend Guard protecting this Pokémon?">
+                                    <input class="visually-hidden calc-trigger" type="checkbox" id="friendGuardR" />
+                                    <label class="btn btn-xwide" for="friendGuardR">Friend Guard</label>
+                                </div></td>
+                            </tr>
+                            <tr class="gen-specific g7 g8 g9">
+                                <td><div class="left" title="Is Aurora Veil protecting this side?">
+                                    <input class="visually-hidden calc-trigger" type="checkbox" id="auroraVeilL" />
+                                    <label class="btn btn-xwide" for="auroraVeilL">Aurora Veil</label>
+                                </div></td>
+                                <td><div class="right" title="Is Aurora Veil protecting this side?">
+                                    <input class="visually-hidden calc-trigger" type="checkbox" id="auroraVeilR" />
+                                    <label class="btn btn-xwide" for="auroraVeilR">Aurora Veil</label>
+                                </div></td>
+                            </tr>
+                            <tr class="gen-specific g7 g8 g9">
+                                <td><div class="left" title="Is an ally with Battery boosting this Pokémon?">
+                                    <input class="visually-hidden calc-trigger" type="checkbox" id="batteryL" />
+                                    <label class="btn btn-xwide" for="batteryL">Battery</label>
+                                </div></td>
+                                <td><div class="right" title="Is an ally with Battery boosting this Pokémon?">
+                                    <input class="visually-hidden calc-trigger" type="checkbox" id="batteryR" />
+                                    <label class="btn btn-xwide" for="batteryR">Battery</label>
+                                </div></td>
+                            </tr>
+                            <tr class="gen-specific g8 g9">
+                                <td><div class="left" title="Is an ally with Power Spot boosting this Pokémon?">
+                                    <input class="visually-hidden calc-trigger" type="checkbox" id="powerSpotL" />
+                                    <label class="btn btn-xwide" for="powerSpotL">Power Spot</label>
+                                </div></td>
+                                <td><div class="right" title="Is an ally with Power Spot boosting this Pokémon?">
+                                    <input class="visually-hidden calc-trigger" type="checkbox" id="powerSpotR" />
+                                    <label class="btn btn-xwide" for="powerSpotR">Power Spot</label>
                                 </div></td>
                             </tr>
                             <tr class="gen-specific g2 g3 g4 g5 g6 g7 g8 g9">
@@ -919,6 +1056,7 @@
                                 <th></th>
                                 <th scope="col">Base</th>
                                 <th class="gen-specific g3 g4 g5 g6 g7 g8 g9" scope="col">IVs</th>
+                                <th class="gen-specific g3 g4 g5 g6 g7 g8 g9" scope="col">EVs</th>
                                 <th></th>
                                 <th></th>
                             </tr>
@@ -934,6 +1072,9 @@
                                 <td class="gen-specific g3 g4 g5 g6 g7 g8 g9">
                                     <input class="ivs calc-trigger" value="31" inputmode="decimal" />
                                 </td>
+                                <td class="gen-specific g3 g4 g5 g6 g7 g8 g9">
+                                    <input aria-label="EVs" class="evs calc-trigger" value="0" type="number" min="0" max="252" inputmode="decimal" />
+                                </td>
                                 <td><span class="total">341</span>
                                 </td>
                                 <td></td>
@@ -947,6 +1088,9 @@
                                 </td>
                                 <td class="gen-specific g3 g4 g5 g6 g7 g8 g9">
                                     <input class="ivs calc-trigger" value="31" inputmode="decimal" />
+                                </td>
+                                <td class="gen-specific g3 g4 g5 g6 g7 g8 g9">
+                                    <input aria-label="EVs" class="evs calc-trigger" value="0" type="number" min="0" max="252" inputmode="decimal" />
                                 </td>
                                 <td><span class="total">236</span>
                                 </td>
@@ -981,6 +1125,9 @@
                                 <td class="gen-specific g3 g4 g5 g6 g7 g8 g9">
                                     <input class="ivs calc-trigger" value="31" inputmode="decimal" />
                                 </td>
+                                <td class="gen-specific g3 g4 g5 g6 g7 g8 g9">
+                                    <input aria-label="EVs" class="evs calc-trigger" value="0" type="number" min="0" max="252" inputmode="decimal" />
+                                </td>
                                 <td><span class="total">236</span>
                                 </td>
                                 <td>
@@ -1013,6 +1160,9 @@
                                 </td>
                                 <td class="gen-specific g3 g4 g5 g6 g7 g8 g9">
                                     <input class="ivs calc-trigger" value="31" inputmode="decimal" />
+                                </td>
+                                <td class="gen-specific g3 g4 g5 g6 g7 g8 g9">
+                                    <input aria-label="EVs" class="evs calc-trigger" value="0" type="number" min="0" max="252" inputmode="decimal" />
                                 </td>
                                 <td><span class="total">236</span>
                                 </td>
@@ -1047,6 +1197,9 @@
                                 <td class="gen-specific g3 g4 g5 g6 g7 g8 g9">
                                     <input class="ivs calc-trigger" value="31" inputmode="decimal" />
                                 </td>
+                                <td class="gen-specific g3 g4 g5 g6 g7 g8 g9">
+                                    <input aria-label="EVs" class="evs calc-trigger" value="0" type="number" min="0" max="252" inputmode="decimal" />
+                                </td>
                                 <td><span class="total">236</span>
                                 </td>
                                 <td>
@@ -1079,6 +1232,9 @@
                                 </td>
                                 <td class="gen-specific g3 g4 g5 g6 g7 g8 g9">
                                     <input class="ivs calc-trigger" value="31" inputmode="decimal" />
+                                </td>
+                                <td class="gen-specific g3 g4 g5 g6 g7 g8 g9">
+                                    <input aria-label="EVs" class="evs calc-trigger" value="0" type="number" min="0" max="252" inputmode="decimal" />
                                 </td>
                                 <td><span class="total">236</span>
                                 </td>
@@ -1463,6 +1619,7 @@
         <script type="text/javascript" src="./calc/index.js?"></script>
         <script type="text/javascript" src="./js/settings-controls.js?"></script>
         <script type="text/javascript" src="./js/link-controls.js?"></script>
+        <script type="text/javascript" src="./js/hg-engine-config.js?"></script>
         <script type="text/javascript" src="./js/shared_controls.js?"></script>
         <script type="text/javascript" src="./js/index_randoms_controls.js?"></script>
         <script type="text/javascript" src="./js/moveset_import.js?"></script>
@@ -1482,7 +1639,7 @@
     </div>
     
     <div class="wrapper hide" id="dex-wrapper">
-        <span class="title-text">Platinum Kaizo Damage Calculator</span>
+        <span class="title-text">hg-engine Damage Calculator</span>
         <span class="update-text hide" title="Reload the page to get the latest changes!" onclick="location.reload()">(Update available!)</span>
         <div class="settings" aria-label="Settings" role="region"></div>
         <hr />
@@ -1502,7 +1659,7 @@
     </div>
 
     <div class="wrapper hide" id="box-wrapper">
-        <span class="title-text">Platinum Kaizo Damage Calculator</span>
+        <span class="title-text">hg-engine Damage Calculator</span>
         <span class="update-text hide" title="Reload the page to get the latest changes!" onclick="location.reload()">(Update available!)</span>
         <div class="settings" aria-label="Settings" role="region"></div>
         <hr />
@@ -1521,7 +1678,7 @@
     </div>
     
     <div class="wrapper hide" id="map-wrapper">
-        <span class="title-text">Platinum Kaizo Damage Calculator</span>
+        <span class="title-text">hg-engine Damage Calculator</span>
         <span class="update-text hide" title="Reload the page to get the latest changes!" onclick="location.reload()">(Update available!)</span>
         <div class="settings" aria-label="Settings" role="region"></div>
         <hr />
@@ -1537,7 +1694,7 @@
     </div>
 
     <div class="wrapper hide" id="settings-wrapper">
-        <span class="title-text">Platinum Kaizo Damage Calculator</span>
+        <span class="title-text">hg-engine Damage Calculator</span>
         <span class="update-text hide" title="Reload the page to get the latest changes!" onclick="location.reload()">(Update available!)</span>
         <div class="settings" aria-label="Settings" role="region"></div>
         <hr />
