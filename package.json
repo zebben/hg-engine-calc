@@ -32,6 +32,7 @@
     "terser": "^5.16.5"
   },
   "scripts": {
+    "import": "npm --prefix calc run compile && node calc/node_modules/typescript/bin/tsc -p import/tsconfig.hg-engine.json && node import/dist/hg-engine/index.js",
     "lint": "subpkg run lint && eslint --cache src --ext js",
     "fix": "subpkg run fix && eslint --fix src --ext js",
     "compile": "subpkg run compile && node build view",

@@ -15,3 +15,4 @@ npm-debug.log
 src/img/*/
 src/img/.gitignore
 .idea/
+import/generated/

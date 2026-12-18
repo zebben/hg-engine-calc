@@ -76,6 +76,18 @@ if (process.argv[2] !== 'view') {
 
 cpdir('src', 'dist');
 cpdir('calc/dist', 'dist/calc');
+const moveDataPath = path.resolve('import/generated/moves.json');
+const moveData = fs.existsSync(moveDataPath) ? JSON.parse(fs.readFileSync(moveDataPath, 'utf8')) : {schemaVersion: 1, moves: {}};
+if (moveData.schemaVersion !== 1 || !moveData.moves || typeof moveData.moves !== 'object') {
+	throw new Error('Invalid imported move data. Rerun npm run import -- --path <hg-engine directory>.');
+}
+fs.writeFileSync('dist/js/data/hg-engine-moves.js', 'var HG_ENGINE_MOVE_DATA = ' + JSON.stringify(moveData) + ';\n');
+const speciesDataPath = path.resolve('import/generated/species.json');
+const speciesData = fs.existsSync(speciesDataPath) ? JSON.parse(fs.readFileSync(speciesDataPath, 'utf8')) : {schemaVersion: 1, species: {}};
+if (speciesData.schemaVersion !== 1 || !speciesData.species || typeof speciesData.species !== 'object') {
+	throw new Error('Invalid imported species data. Rerun npm run import -- --path <hg-engine directory>.');
+}
+fs.writeFileSync('dist/js/data/hg-engine-species.js', 'var HG_ENGINE_SPECIES_DATA = ' + JSON.stringify(speciesData) + ';\n');
 makeCachebuster('dist/index.template.html', 'dist/index.html');
 fs.writeFileSync('dist/status.json', `{"version": "${VERSION}", "changelog": "${CHANGELOG}"}`);
 ;

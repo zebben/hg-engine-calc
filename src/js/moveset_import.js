@@ -544,8 +544,8 @@ function addSets(pokes, name) {
 		currentRow = rows[i].split(/[()@]/);
 		for (var j = 0; j < currentRow.length; j++) {
 			currentRow[j] = checkExeptions(currentRow[j].trim());
-			if (calc.SPECIES[4][currentRow[j].trim()] !== undefined) {
-				currentPoke = JSON.parse(JSON.stringify(calc.SPECIES[4][currentRow[j].trim()]));
+			if (pokedex[currentRow[j].trim()] !== undefined) {
+				currentPoke = JSON.parse(JSON.stringify(pokedex[currentRow[j].trim()]));
 				currentPoke.data = {id: "", location: ""};
 				currentPoke.name = currentRow[j].trim();
 				currentPoke.gender = getGenderFromRow(currentRow, j + 1);

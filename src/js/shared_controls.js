@@ -973,10 +973,10 @@ function createPokemon(pokeInfo) {
 		var pokemonMoves = [];
 		for (var i = 0; i < 4; i++) {
 			var moveName = moveNames[i];
-			pokemonMoves.push(new calc.Move(gen, moves[moveName] ? moveName : "(No Move)", {ability: ability, item: item}));
+			pokemonMoves.push(new calc.Move(GENERATION, moves[moveName] ? moveName : "(No Move)", {ability: ability, item: item}));
 		}
 
-		return new calc.Pokemon(gen, name, {
+		return new calc.Pokemon(GENERATION, name, {
 			level: set.level,
 			gender: set.gender ? getGender(set.gender) : "N",
 			ability: set.ability,
@@ -1028,7 +1028,7 @@ function createPokemon(pokeInfo) {
 		// FIXME the Pokemon constructor expects non-dynamaxed HP
 		if (isDynamaxed) curHP = Math.floor(curHP / 2);
 		var types = [pokeInfo.find(".type1").val(), pokeInfo.find(".type2").val()];
-		return new calc.Pokemon(gen, name, {
+		return new calc.Pokemon(GENERATION, name, {
 			level: ~~pokeInfo.find(".level").val(),
 			ability: ability,
 			abilityOn: pokeInfo.find(".abilityToggle").is(":checked"),
@@ -1089,7 +1089,7 @@ function getMoveDetails(moveInfo, opts) {
 		if (isStellar) overrides.self = {boosts: {atk: -1, spa: -1}};
 	}
 	if (gen >= 4) overrides.category = moveInfo.find(".move-cat").val();
-	return new calc.Move(gen, moveName, {
+	return new calc.Move(GENERATION, moveName, {
 		ability: opts.ability, item: opts.item, useZ: isZMove, species: opts.species, isCrit: isCrit, hits: hits,
 		isStellarFirstUse: isStellarFirstUse, timesUsed: timesUsed, timesUsedWithMetronome: timesUsedWithMetronome,
 		overrides: overrides, useMax: opts.isDynamaxed
@@ -1260,17 +1260,17 @@ if (typeof configuredGeneration !== "number" || configuredGeneration % 1 !== 0 |
 $(".gen").change(function () {
 	/*eslint-disable */
 	gen = ~~$(this).val() || configuredGeneration;
-	GENERATION = calc.Generations.get(gen);
+	GENERATION = getHGEngineGeneration(calc.Generations.get(gen), HG_ENGINE_MOVE_DATA, HG_ENGINE_SPECIES_DATA);
 	genWasChanged = true;
 	/* eslint-enable */
 	// declaring these variables with var here makes z moves not work; TODO
-	pokedex = calc.SPECIES[gen];
+	pokedex = getHGEngineSpeciesTable(calc.SPECIES[gen], GENERATION);
 	setdex = SETDEX[gen];
 	partyOrder = PARTY_ORDER_PK;
 	flags = FLAGS_PK;
 	aiFlags = TRAINER_AI_FLAGS_PK;
 	typeChart = calc.TYPE_CHART[gen];
-	moves = calc.MOVES[gen];
+	moves = getHGEngineMoveTable(calc.MOVES[gen], GENERATION);
 	items = calc.ITEMS[gen];
 	abilities = calc.ABILITIES[gen];
 	clearField();

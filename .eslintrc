@@ -10,6 +10,13 @@
     },
     "globals": {
         "HG_ENGINE_CONFIG": false,
+        "HG_ENGINE_MOVE_DATA": false,
+        "HG_ENGINE_SPECIES_DATA": false,
+        "getHGEngineGeneration": false,
+        "getHGEngineMoveTable": false,
+        "getHGEngineSpeciesTable": false,
+        "GENERATION": false,
+        "moves": false,
         "calc": false,
         "gen": false,
         "mode": false,

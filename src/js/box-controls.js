@@ -204,11 +204,11 @@ $(document).ready(function() {
     reloadEncounters();
 
     $("#popup-container").html(editEncounterPopup);
-    var speciesOptions = getSelectOptions(Object.keys(calc.SPECIES[gen]), true);
+    var speciesOptions = getSelectOptions(Object.keys(pokedex), true);
     $(".edit-species-selector").append(speciesOptions).select2({
         dropdownAutoWidth: true
     });
-    var moveOptions = getSelectOptions(Object.keys(calc.MOVES[gen]), true);
+    var moveOptions = getSelectOptions(Object.keys(moves), true);
     $(".edit-move-selector").append(moveOptions).select2({
         dropdownAutoWidth: true
     });
@@ -222,7 +222,7 @@ $(document).ready(function() {
         $("#popup-container").hide();
     });
     $("#save-edit").on("click", function() {
-        var currentPoke = JSON.parse(JSON.stringify(calc.SPECIES[4][$("select.edit-species-selector").val()]));
+        var currentPoke = JSON.parse(JSON.stringify(pokedex[$("select.edit-species-selector").val()]));
         currentPoke.name = $("select.edit-species-selector").val();
         currentPoke.gender = $(".edit-gender").val();
         currentPoke.item = $(".edit-item-selector").val();
